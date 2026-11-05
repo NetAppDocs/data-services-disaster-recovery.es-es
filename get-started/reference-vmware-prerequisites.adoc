@@ -21,9 +21,9 @@ Antes de usar NetApp Disaster Recovery, asegúrate de que tu entorno cumpla los 
 
 Estos requisitos previos se aplican tanto a los clústeres de vCenter locales como al centro de datos definido por software (SDDC) de VMware Cloud para AWS.
 
-* Revisarlink:../reference/vcenter-privileges.html["Privilegios de vCenter"] requerido para NetApp Disaster Recovery.
-* Todos los clústeres de VMware que NetApp Disaster Recovery gestiona deben usar volúmenes ONTAP para alojar las máquinas virtuales que quieres proteger.
-* Todos los almacenes de datos de VMware que administrará NetApp Disaster Recovery deben utilizar uno de los siguientes protocolos:
+* Revisa link:../reference/vcenter-privileges.html["Privilegios de vCenter"] necesario para Disaster Recovery.
+* Todos los clústeres de VMware que gestiona Disaster Recovery deben usar volúmenes ONTAP para alojar las máquinas virtuales que quieras proteger.
+* Todos los datastores de VMware que vaya a gestionar Disaster Recovery deben usar uno de los siguientes protocolos:
 +
 ** Sistema Nacional de Archivos
 ** VMFS utilizando el protocolo iSCSI o FC

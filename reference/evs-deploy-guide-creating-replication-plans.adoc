@@ -254,7 +254,7 @@ image:evs-create-rp-wiz-c-datastore-mapping.png["Crear un plan de replicación y
 [[verify-settings]]
 == Comprueba la configuración
 
-Después de añadir la información del plan de replicación en NetApp Disaster Recovery, verifica que la información que ingresaste sea correcta. Este es el último paso.
+Después de añadir la información del plan de replicación en Disaster Recovery, verifica que la información que has introducido sea correcta. Este es el último paso.
 
 .Pasos
 . Seleccione *Guardar* para revisar su configuración antes de activar el plan de replicación.

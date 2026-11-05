@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: get-started/dr-setup.html 
-keywords: bluexp, disaster recovery, aws, amazon web services, amazon fsx for netapp ontap 
+keywords: bluexp, disaster recovery, aws, amazon web services, amazon fsx for netapp ontap, vmware, kubernetes, trident protect 
 summary: Para utilizar NetApp Disaster Recovery, realice unos pocos pasos para configurarlo. 
 ---
 = Configure su infraestructura para NetApp Disaster Recovery
@@ -22,12 +22,13 @@ TIP: Revisarlink:../get-started/dr-prerequisites.html["prerrequisitos"] para gar
 [[supported-infrastructures]]
 == Infraestructuras soportadas
 
-Puede utilizar NetApp Disaster Recovery en las siguientes infraestructuras:
+Puedes utilizar Disaster Recovery en las siguientes infraestructuras:
 
 * Recuperación ante desastres en la nube híbrida que replica un centro de datos local con VMware y ONTAP en una infraestructura de recuperación ante desastres de AWS basada en VMware Cloud on AWS o Elastic VMware Service (EVS) y Amazon FSx for NetApp ONTAP.
 * Recuperación ante desastres de nube privada que replica un entorno local de VMware más ONTAP vCenter en otro entorno local de VMware más ONTAP vCenter.
 * Recuperación ante desastres en la nube que replica una infraestructura de recuperación ante desastres de AWS basada en VMware Cloud on AWS o EVS en otra infraestructura de recuperación ante desastres basada en AWS mediante FSx for NetApp ONTAP.
 * Recuperación ante desastres en la nube híbrida que replica un centro de datos local con VMware y ONTAP en una infraestructura de recuperación ante desastres de Google basada en Google Cloud VMware Engine y Google Cloud NetApp Volumes.
+* Recuperación ante desastres de Kubernetes entre clústeres de Kubernetes mediante almacenamiento ONTAP gestionado por Trident. Para conocer los requisitos del clúster, consulta link:task-kubernetes-requirements.html["Requisitos del clúster de Kubernetes"].
 
 
 
@@ -46,10 +47,10 @@ Para la recuperación ante desastres que involucra la infraestructura de nube de
 [[aws-availability-zones]]
 === Zonas de disponibilidad de AWS
 
-AWS permite implementar soluciones en una o varias zonas de disponibilidad (AZ) dentro de una región. NetApp Disaster Recovery utiliza dos servicios alojados en AWS: VMware Cloud on AWS y Amazon FSx for NetApp ONTAP.
+AWS permite implementar soluciones en una o varias zonas de disponibilidad (AZ) dentro de una región. La recuperación ante desastres utiliza dos servicios alojados en AWS: VMware Cloud on AWS y Amazon FSx for NetApp ONTAP.
 
-* *VMware Cloud for AWS*: Admite la implementación en un entorno SDDC con clúster extendido de una sola zona de disponibilidad (AZ) o de dos zonas de disponibilidad (AZ). NetApp Disaster Recovery solo admite implementaciones SDDC de una sola zona de disponibilidad (AZ) para VMware Cloud on AWS.
-* *AWS FSx for NetApp ONTAP*: Cuando Amazon FSx for NetApp ONTAP se implementa en una configuración multi-AZ, cada volumen pertenece a un sistema de archivos FSx for ONTAP y los datos se reflejan en el segundo sistema de archivos. FSx for ONTAP se puede implementar en configuraciones single-AZ o multi-AZ. NetApp Disaster Recovery es compatible con ambos modelos de implementación.
+* *VMware Cloud for AWS*: admite la implementación en un entorno SDDC con clúster extendido de una sola zona de disponibilidad (AZ) o de dos zonas de disponibilidad (AZ). La recuperación ante desastres solo admite implementaciones SDDC de una sola zona de disponibilidad (AZ) para VMware Cloud on AWS.
+* *AWS FSx for NetApp ONTAP*: cuando Amazon FSx for NetApp ONTAP se implementa en una configuración multi-AZ, cada volumen pertenece a un sistema de archivos FSx for ONTAP y los datos se reflejan en el segundo sistema de archivos. FSx for ONTAP se puede implementar en configuraciones single-AZ o multi-AZ. Disaster Recovery admite ambos modelos de implementación.
 
 
 *BUENAS PRÁCTICAS*: para la configuración de un sitio de recuperación ante desastres en AWS, NetApp recomienda utilizar implementaciones en una sola zona de disponibilidad (AZ) tanto para VMware Cloud como para las instancias de AWS FSx for ONTAP. Dado que se utiliza AWS para la recuperación ante desastres, no supone ninguna ventaja recurrir a varias zonas de disponibilidad. Las implementaciones en varias zonas de disponibilidad (Multi-AZ) pueden aumentar los costos y la complejidad.
@@ -87,7 +88,7 @@ AWS ofrece los siguientes tipos de interconexiones de VPC a VPC.  Cada solución
 [[get-ready-for-on-premises-to-cloud-protection-using-aws]]
 === Prepárese para la protección local en la nube con AWS
 
-Para configurar NetApp Disaster Recovery para la protección local en la nube mediante AWS, debe configurar lo siguiente:
+Para configurar la recuperación ante desastres para la protección de entornos locales a cloud mediante AWS, debes configurar lo siguiente:
 
 * Configurar AWS FSx para NetApp ONTAP
 * Configurar VMware Cloud en AWS SDDC
@@ -123,7 +124,7 @@ Para configurar un entorno de VMware Cloud en AWS, siga los pasos que se indican
 [[private-cloud]]
 == Nube privada
 
-Puede utilizar NetApp Disaster Recovery para proteger las máquinas virtuales VMware alojadas en uno o más clústeres de vCenter replicando los almacenes de datos de las máquinas virtuales en otro clúster de vCenter, ya sea en el mismo centro de datos privado o en un centro de datos remoto privado o ubicado en el mismo lugar.
+Puedes usar Disaster Recovery para proteger las máquinas virtuales de VMware alojadas en uno o varios clústeres de vCenter mediante la replicación de los almacenes de datos de las máquinas virtuales a otro clúster de vCenter ya sea en el mismo centro de datos privado o en un centro de datos privado remoto o de colocación.
 
 Para situaciones locales a locales, instale el agente de consola en uno de los sitios físicos.
 
@@ -134,7 +135,7 @@ Disaster Recovery admite la replicación de sitio a sitio mediante Ethernet y TC
 [[get-ready-for-on-premises-to-on-premises-protection]]
 === Prepárese para la protección local a local
 
-Asegúrese de que se cumplan los siguientes requisitos antes de configurar NetApp Disaster Recovery para la protección local a local:
+Asegúrate de que se cumplan los siguientes requisitos antes de configurar Disaster Recovery para la protección de entorno local a entorno local:
 
 * Almacenamiento ONTAP
 +
@@ -147,7 +148,7 @@ Asegúrese de que se cumplan los siguientes requisitos antes de configurar NetAp
 * Clústeres de vCenter
 +
 ** Asegúrese de que las máquinas virtuales que desea proteger estén alojadas en almacenes de datos NFS (utilizando volúmenes NFS de ONTAP ) o almacenes de datos VMFS (utilizando LUN iSCSI de NetApp ).
-** Revisarlink:../reference/vcenter-privileges.html["Privilegios de vCenter"] requerido para NetApp Disaster Recovery.
+** Revisa link:../reference/vcenter-privileges.html["Privilegios de vCenter"] necesario para Disaster Recovery.
 ** Cree una cuenta de usuario de recuperación ante desastres (no la cuenta de administrador de vCenter predeterminada) y asigne los privilegios de vCenter a la cuenta.
 
 
@@ -160,8 +161,8 @@ Asegúrese de que se cumplan los siguientes requisitos antes de configurar NetAp
 
 El agente de la NetApp Console admite proxy inteligente.  El proxy inteligente es una forma liviana, segura y eficiente de conectar su entorno local a la NetApp Console.  Proporciona una conexión segura entre su sistema y el servicio de consola sin necesidad de una VPN o acceso directo a Internet.  Esta implementación de proxy optimizada descarga el tráfico de API dentro de la red local.
 
-Cuando se configura un proxy, NetApp Disaster Recovery intenta comunicarse directamente con VMware o ONTAP y utiliza el proxy configurado si falla la comunicación directa.
+Cuando se configura un proxy, Disaster Recovery intenta comunicarse directamente con VMware u ONTAP y utiliza el proxy configurado si falla la comunicación directa.
 
-La implementación del proxy de NetApp Disaster Recovery requiere comunicación por el puerto 443 entre el agente de la Console y cualquier servidor vCenter y arrays ONTAP usando el protocolo HTTPS. El agente de NetApp Disaster Recovery dentro del agente de la Console se comunica directamente con VMware vSphere, el servidor vCenter o ONTAP al realizar acciones.
+La implementación del proxy de recuperación ante desastres requiere comunicación por el puerto 443 entre el agente de Console y cualquier servidor vCenter y las cabinas ONTAP mediante el protocolo HTTPS. El agente de recuperación ante desastres dentro del agente de Console se comunica directamente con VMware vSphere, el servidor vCenter o ONTAP al realizar acciones.
 
 Para obtener más información sobre la configuración general del proxy en la NetApp Console, consulte https://docs.netapp.com/us-en/console-setup-admin/task-configuring-proxy.html["Configurar el agente de la consola para utilizar un servidor proxy"^] .

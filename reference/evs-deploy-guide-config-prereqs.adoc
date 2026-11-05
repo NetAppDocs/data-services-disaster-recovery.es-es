@@ -13,10 +13,10 @@ Asegúrate de revisar y cumplir los requisitos para configurar Amazon EVS con Ne
 
 .Prerrequisitos
 * Revisa la link:../get-started/dr-prerequisites.html["requisitos generales para Disaster Recovery"].
-* Cree una cuenta de usuario de vCenter con los privilegios específicos de VMware necesarios para que NetApp Disaster Recovery realice las operaciones necesarias.
+* Crea una cuenta de usuario de vCenter con los privilegios específicos de VMware necesarios para que Disaster Recovery pueda realizar las operaciones necesarias.
 +
 
-NOTE: Se recomienda que **no** uses la cuenta de administrador predeterminada "\administrator@vsphere.com". En su lugar, deberías crear una cuenta de usuario específica para NetApp Disaster Recovery en todos los clústeres de vCenter que participarán en el proceso de recuperación ante desastres. Para ver una lista de los privilegios específicos requeridos, consulta link:vcenter-privileges.html["Privilegios de vCenter necesarios para NetApp Disaster Recovery"].
+NOTE: Se recomienda que **no** uses la cuenta de administrador predeterminada "\administrator@vsphere.com". En su lugar, debes crear una cuenta de usuario específica para la recuperación ante desastres en todos los clústeres de vCenter que vayan a participar en el proceso de recuperación ante desastres. Para obtener una lista de los privilegios específicos necesarios, consulta link:vcenter-privileges.html["vCenter privilegios necesarios para Disaster Recovery"].
 
 * Asegúrate de que todos los almacenes de datos de vCenter que van a alojar máquinas virtuales protegidas por Disaster Recovery estén ubicados en recursos de almacenamiento de NetApp ONTAP.
 +

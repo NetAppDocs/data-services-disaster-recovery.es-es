@@ -102,9 +102,9 @@ La recuperación ante desastres admite las siguientes topologías:
 Para consultar la lista completa, visita link:dr-prerequisites.html["Requisitos previos para la recuperación ante desastres"].
 
 .¿Qué es un agente de consola y por qué es necesario?
-Un agente de Console es un componente de software que permite que la NetApp Console se comunique con tu almacenamiento ONTAP y tus clústeres de VMware vCenter. Es necesario para que NetApp Disaster Recovery funcione correctamente. El agente reside en tu red privada (ya sea un centro de datos local o una VPC en la nube) y se comunica con tus instancias de almacenamiento ONTAP y tus clústeres de vCenter.
+Un agente de NetApp Console es un componente de software que permite que NetApp Console se comunique con tu almacenamiento ONTAP y con tus clústeres de VMware vCenter o de Kubernetes. Es necesario para que Disaster Recovery funcione correctamente. El agente reside en tu red privada (ya sea un centro de datos local o una VPC en la cloud) y se comunica con tus instancias de almacenamiento ONTAP y tus clústeres de vCenter o de Kubernetes.
 
-Para la recuperación ante desastres de entorno local a entorno local, instala el agente de la Console para entorno local en el sitio de recuperación ante desastres. Para la recuperación ante desastres de entorno local a AWS, instala el agente de la Console para AWS en tu VPC de AWS. Tanto el clúster de origen como el de destino de vCenter deben usar el mismo agente de la Console. La recuperación ante desastres solo funciona con la implementación del agente en modo estándar.
+Para la recuperación ante desastres de entorno local a entorno local, instala el agente local de NetApp Console en el sitio de recuperación ante desastres. Para la recuperación ante desastres de un entorno local a AWS, instala el agente de NetApp Console para AWS en tu AWS VPC. Tanto los clústeres de vCenter de origen y destino como los clústeres de Kubernetes deben usar el mismo agente de NetApp Console. Disaster Recovery solo funciona con la implementación del agente en modo estándar.
 
 .¿Qué necesita un clúster de Kubernetes antes de que pueda ser protegido?
 Cada clúster de Kubernetes debe tener instalado Trident de NetApp, un backend ONTAP y una clase de almacenamiento configurados, así como los CRD de instantáneas de volumen y el controlador instalados. Las aplicaciones deben usar volúmenes persistentes aprovisionados a través de la clase de almacenamiento de Trident. Cuando añades un clúster de Kubernetes como sitio, Disaster Recovery te guía para instalar y registrar Trident Protect en ese clúster. Consulta link:task-kubernetes-requirements.html["Requisitos del clúster de Kubernetes para la recuperación ante desastres"] para ver los comandos paso a paso y las comprobaciones de verificación.
@@ -118,7 +118,7 @@ Cada clúster de Kubernetes debe tener instalado Trident de NetApp, un backend O
 Un sitio es un contenedor lógico, normalmente asociado a un centro de datos físico o a una ubicación en la nube, que aloja uno o varios clústeres de vCenter o de Kubernetes. Debes añadir tanto un sitio de origen (producción) como un sitio de destino (recuperación ante desastres) antes de crear un plan de replicación.
 
 .¿Qué es un grupo de recursos y cómo se utiliza?
-Un grupo de recursos es un contenedor lógico que te permite gestionar varias máquinas virtuales, almacenes de datos o espacios de nombres y recursos de Kubernetes como una sola unidad, para que puedan protegerse con una instantánea común. Una máquina virtual solo puede pertenecer a un grupo de recursos a la vez. Puedes crear un grupo de recursos para cada aplicación o carga de trabajo que quieras proteger, y las máquinas virtuales se encienden según el orden de arranque que configures dentro del grupo.
+Un grupo de recursos es un contenedor lógico que te permite gestionar varias VM, almacenes de datos o espacios de nombres y recursos de Kubernetes como una sola unidad, de modo que puedan protegerse con una instantánea común. Una VM solo puede pertenecer a un grupo de recursos a la vez. Puedes crear un grupo de recursos para cada aplicación o carga de trabajo que quieras proteger.
 
 .¿Qué es un plan de replicación en la recuperación ante desastres?
 Un plan de replicación es un conjunto de reglas que establecen la frecuencia con la que se realizan las copias de seguridad y cómo gestionar los eventos de conmutación por error. Selecciona los sitios de origen y destino, asigna grupos de recursos, define las asignaciones de recuperación y configura el comportamiento al encender el sistema. Los planes definen el punto de recuperación (RPO) a través de la frecuencia de la replicación de datos.
@@ -173,24 +173,24 @@ Sí. Puedes migrar aplicaciones de VMware desde un sitio de origen a otro utiliz
 == Conmutación por error y pruebas
 
 .¿Puedo probar mi plan de recuperación sin que ello afecte a las cargas de trabajo de producción?
-Sí. Durante una conmutación por error de prueba, NetApp Disaster Recovery crea máquinas virtuales temporales a partir de un nuevo volumen de FlexClone de la instantánea seleccionada y asigna un almacén de datos temporal respaldado por FlexClone a los hosts ESXi. Esto no consume capacidad física adicional, no modifica el volumen de origen original y no interrumpe la relación de SnapMirror ni las cargas de trabajo de producción, que siguen replicándose normalmente. Después de la prueba, limpia el entorno de prueba usando la acción *Clean up failover test*. Consulta link:../use/failover.html["Conmutar por error las aplicaciones a un sitio remoto"].
+Sí. Una conmutación por error de prueba no modifica el volumen de origen original ni interrumpe la relación SnapMirror ni las cargas de trabajo de producción, que continúan replicándose con normalidad. Para las cargas de trabajo de VMware, Disaster Recovery crea máquinas virtuales temporales a partir de un volumen FlexClone de la instantánea seleccionada y asigna un almacén de datos temporal respaldado por FlexClone a los hosts ESXi. Para las cargas de trabajo de Kubernetes, la prueba recupera las aplicaciones protegidas y los volúmenes persistentes en el clúster de destino. Después de la prueba, limpia el entorno de prueba con la acción *Limpiar prueba de conmutación por error*. Consulta link:../use/failover.html["Conmutar por error las aplicaciones a un sitio remoto"].
 
 .¿Qué ocurre durante una operación de conmutación por error?
 . Disaster Recovery realiza comprobaciones previas en el clúster de destino y en la relación SnapMirror .
 . Si se seleccionó la última instantánea, realiza una actualización de SnapMirror para replicar los últimos cambios.
-. Las máquinas virtuales de origen se apagan.
+. Las cargas de trabajo de origen protegidas se detienen (en VMware, las VMs protegidas se apagan).
 . La relación SnapMirror se rompe y el volumen de destino se convierte en lectura/escritura.
 . En función de la selección de la instantánea, el sistema de archivos activo se restaura a la instantánea especificada.
-. Los almacenes de datos se crean y se montan en el clúster o el host de VMware o VMC (a los almacenes de datos VMFS también se les asigna un iGroup a cada LUN).
-. Las máquinas virtuales de destino se registran en vCenter como nuevos almacenes de datos.
-. Las máquinas virtuales de destino se encienden según el orden de arranque en el grupo de recursos.
-. Si la fuente vCenter sigue activa, las máquinas virtuales del lado de la fuente que están siendo sometidas a conmutación por error se apagan.
-. Cualquier máquina virtual consistente con las aplicaciones se reanuda.
-. Si el origen vCenter y los clústeres ONTAP siguen activos, se crea una relación inversa SnapMirror para replicar los cambios de vuelta al sitio de origen original (a menos que se haya seleccionado *Omitir protección*).
+. Los volúmenes replicados se ponen a disposición en el sitio de recuperación ante desastres según la información del plan de replicación. Para las cargas de trabajo de VMware, se crean datastores y se montan en el clúster o host de VMware o VMC (los datastores VMFS también obtienen un iGroup asignado a cada LUN). Para las cargas de trabajo de Kubernetes, los volúmenes se ponen a disposición del clúster de destino.
+. Los recursos de destino están registrados en el host de destino.
+. Los recursos de destino se encienden según el orden de arranque del plan de replicación, si se especificó un orden de arranque.
+. Si las cargas de trabajo protegidas en el origen siguen activas, se detienen.
+. Se reanudan todos los recursos consistentes con las aplicaciones.
+. Si los clústeres de origen y de ONTAP siguen activos, se crea una relación inversa de SnapMirror para replicar los cambios de vuelta al sitio de origen original (a menos que se haya seleccionado la opción *Omitir protección*).
 
 
-.¿Puedo personalizar el orden de arranque de las máquinas virtuales durante la conmutación por error?
-Sí. Por defecto, todas las máquinas virtuales se inician al mismo tiempo en paralelo, pero puedes asignar a cada máquina virtual un número secuencial (por ejemplo, 1, 2, 3) para controlar el orden de inicio, o asignar el mismo número a varias máquinas virtuales para que se inicien simultáneamente. También puedes establecer un retraso de arranque (0–10 minutos) por máquina virtual para escalonar el inicio, lo cual es útil para asegurarte de que las máquinas virtuales prioritarias estén en funcionamiento antes de que se inicien las de menor prioridad.
+.¿Puedo personalizar el orden de arranque de las entidades en un plan de replicación durante una conmutación por error?
+Sí. El orden de arranque se configura en el plan de replicación. De forma predeterminada, todas las entidades se inician al mismo tiempo en paralelo, pero puedes asignar a cada entidad un número secuencial (por ejemplo, 1, 2, 3) para controlar el orden de arranque, o bien asignar el mismo número a varios recursos para que se inicien simultáneamente. También puedes establecer un retraso de arranque (de 0 a 10 minutos) por recurso para escalonar el inicio, lo cual resulta útil para garantizar que los recursos prioritarios se ejecuten en primer lugar. El orden de arranque es compatible tanto con cargas de trabajo de VMware como de Kubernetes.
 
 
 
@@ -201,11 +201,11 @@ Sí. Por defecto, todas las máquinas virtuales se inician al mismo tiempo en pa
 La recuperación automática (failback) devuelve las operaciones al sitio de origen original una vez que se ha resuelto un desastre. Partiendo de una relación que se ha desviado al destino, NetApp Disaster Recovery vuelve a sincronizar cualquier cambio en la máquina virtual (VM) o el clúster de Kubernetes de origen antes de invertir la dirección de la replicación. El proceso:
 
 . Realiza una comprobación de conformidad en el sitio recuperado.
-. Actualiza la información de vCenter para cada clúster de vCenter en el sitio recuperado.
-. En el sitio de destino, apaga y da de baja las máquinas virtuales y desmonta los volúmenes.
+. Actualiza la información de detección de cada clúster de vCenter o de Kubernetes en el sitio recuperado.
+. En el sitio de destino, detiene las cargas de trabajo protegidas (en el caso de VMware, apaga y anula el registro de las VM) y desmonta volúmenes.
 . Rompe la relación SnapMirror en la fuente original para convertirla en lectura/escritura.
 . Resincroniza la relación SnapMirror para invertir la dirección de la replicación.
-. Enciende y registra las máquinas virtuales de origen, y monta los volúmenes en el origen.
+. Inicia las cargas de trabajo protegidas en el origen (en el caso de VMware, enciende y registra las máquinas virtuales de origen) y monta los volúmenes en el origen.
 
 
 Consulta link:../use/failback.html["Recupera las aplicaciones en el origen original"].

@@ -9,7 +9,7 @@ summary: Introducción de NetApp Disaster Recovery mediante Amazon EVS y Amazon 
 
 
 [role="lead"]
-Después de crear los sitios, añade los clústeres de vCenter para cada sitio en NetApp Disaster Recovery. El tipo de sitio determina el acceso que NetApp Disaster Recovery requiere para los vCenters en ese sitio. Amazon EVS vCenters y los vCenters locales usan la misma información de conexión y autenticación.
+Después de crear sitios, añade los clústeres de vCenter para cada sitio en NetApp Disaster Recovery. El tipo de sitio determina el acceso que NetApp Disaster Recovery requiere para los vCenters de ese sitio. Los vCenters de Amazon EVS y los vCenters locales utilizan la misma información de conexión y autenticación.
 
 .Pasos para agregar un vCenter a cada sitio
 . Desde la opción *Sitios*, seleccione *Agregar vCenter* para el sitio que desee.
@@ -21,7 +21,7 @@ image:evs-add-vcenter-1.png["Agregar opción vCenter"]
 .. El agente de NetApp Console alojado dentro de su VPC de AWS.
 .. La dirección IP o FQDN del vCenter que se agregará.
 .. Si es necesario, cambia el puerto al puerto TCP que utilice tu servidor de vCenter.
-.. El nombre de usuario de vCenter para la cuenta creada anteriormente que NetApp Disaster Recovery utilizará para administrar vCenter.
+.. El nombre de usuario de vCenter de la cuenta creada anteriormente que usará Disaster Recovery para gestionar vCenter.
 
 
 

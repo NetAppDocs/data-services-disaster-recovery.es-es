@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: reference/evs-deploy-guide-rp-operations.html 
 keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter, netapp, ontap,amazon elastic vmware service 
-summary: Introducción de NetApp Disaster Recovery mediante Amazon EVS y Amazon FSx for NetApp ONTAP.  Utilice NetApp Disaster Recovery con Amazon EVS y Amazon FSx for NetApp ONTAP para realizar la conmutación por error, probar la conmutación por error, actualizar recursos, migrar, tomar una instantánea ahora, deshabilitar o habilitar planes de replicación, limpiar instantáneas antiguas, conciliar instantáneas, eliminar un plan de replicación y editar programaciones. 
+summary: Introducción a NetApp Disaster Recovery con Amazon EVS y Amazon FSx for NetApp ONTAP. Usa Disaster Recovery con Amazon EVS y Amazon FSx for NetApp ONTAP para realizar la conmutación por error, probar la conmutación por error, actualizar recursos, migrar, tomar una instantánea ahora, desactivar o activar planes de replicación, limpiar instantáneas antiguas, conciliar instantáneas, eliminar el plan de replicación y editar programaciones. 
 ---
 = Realice operaciones de plan de replicación con NetApp Disaster Recovery
 :allow-uri-read: 
@@ -20,7 +20,7 @@ La conmutación por error es un proceso iniciado manualmente.
 
 .Pasos para acceder a la operación de conmutación por error
 . Desde la barra de navegación izquierda de la NetApp Console , seleccione *Protección* > *Recuperación ante desastres*.
-. En el menú NetApp Disaster Recovery , seleccione *Planes de replicación*.
+. Desde el menú Disaster Recovery, selecciona *Replication plans*.
 
 
 .Pasos para realizar una conmutación por error
@@ -31,8 +31,8 @@ image:evs-rp-menu-failover.png["Opción de menú de conmutación por error"]
 
 . Si el sitio de producción (protegido) no es accesible, seleccione una instantánea creada previamente como su imagen de recuperación.  Para ello, seleccione *Seleccionar*.
 . Seleccione la copia de seguridad que se utilizará para la recuperación.
-. (Opcional) Seleccione si desea que NetApp Disaster Recovery fuerce el proceso de conmutación por error independientemente del estado del plan de replicación.  Esto sólo debe hacerse como último recurso.
-. (Opcional) Seleccione si desea que NetApp Disaster Recovery cree automáticamente una relación de protección inversa después de que se haya recuperado el sitio de producción.
+. (Opcional) Selecciona si quieres que Disaster Recovery fuerce el proceso de conmutación por error, independientemente del estado del plan de replicación. Hazlo solo como último recurso.
+. (Opcional) Selecciona si quieres que Disaster Recovery cree automáticamente una relación de protección inversa una vez que se haya recuperado el sitio de producción.
 . Escriba la palabra “Failover” para verificar que desea continuar.
 . Seleccione *Conmutación por error*.
 +
@@ -48,7 +48,7 @@ image:evs-rp-failover-dialog.png["Cuadro de diálogo de conmutación por error"]
 Una conmutación por error de prueba es similar a una conmutación por error, excepto por dos diferencias.
 
 * El sitio de producción todavía está activo y todas las máquinas virtuales siguen funcionando como se esperaba.
-* La protección de NetApp Disaster Recovery de las máquinas virtuales de producción continúa.
+* Continúa la protección de Disaster Recovery de las máquinas virtuales de producción.
 
 
 Esto se logra mediante el uso de volúmenes ONTAP FlexClone nativos en el sitio de destino.  Para obtener más información sobre la conmutación por error de pruebas, consultelink:../use/failover.html["Conmutación por error de aplicaciones a un sitio remoto | Documentación de NetApp"] .
@@ -77,12 +77,12 @@ image:evs-test-failover-dialog.png["Cuadro de diálogo de prueba de conmutación
 Los controles de cumplimiento se ejecutan cada tres horas, de forma predeterminada.  En cualquier momento, es posible que desees ejecutar manualmente una verificación de cumplimiento.
 
 .Pasos
-. Seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] junto al plan de replicación.
+. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] junto al plan de replicación.
 . Seleccione la opción *Ejecutar verificación de cumplimiento* en el menú Acciones del plan de replicación:
 +
 image:evs-rp-menu-compliance-check.png["Opción de menú Ejecutar verificación de cumplimiento"]
 
-. Para cambiar la frecuencia con la que NetApp Disaster Recovery ejecuta automáticamente comprobaciones de cumplimiento, seleccione la opción *Editar programaciones* en el menú Acciones del plan de replicación.
+. Para cambiar la frecuencia con la que Disaster Recovery ejecuta automáticamente las comprobaciones de cumplimiento, selecciona la opción *Editar programaciones* en el menú Acciones del plan de replicación.
 
 
 
@@ -105,9 +105,9 @@ image::evs-rp-menu-refresh-resources.png[Opción Actualizar menú de recursos]
 [[migrate]]
 == Emigrar
 
-Además de utilizar NetApp Disaster Recovery para gestionar la replicación y la conmutación por error ante desastres, también puede admitir migraciones puntuales de máquinas virtuales desde el sitio de origen al sitio de destino. Podrías realizar una migración puntual como parte de un traslado a la nube o como un procedimiento de prevención de desastres al responder a sucesos catastróficos como fenómenos meteorológicos extremos o inestabilidad política.
+Además de usar Disaster Recovery para gestionar la replicación y la conmutación por error ante desastres, también puede admitir migraciones únicas de VM desde el sitio de origen hasta el sitio de destino. Podrías realizar una migración única como parte de un traslado a la nube o de un procedimiento para evitar desastres al responder a eventos catastróficos, como fenómenos meteorológicos extremos o disturbios políticos.
 
-. Seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] junto al plan de replicación.
+. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] junto al plan de replicación.
 . Para mover las máquinas virtuales en un plan de replicación al clúster de Amazon EVS de destino, seleccione *Migrar* en el menú Acciones del plan de replicación:
 +
 image::evs-rp-menu-migrate.png[Opción de menú Migrar]
@@ -120,9 +120,9 @@ image::evs-rp-menu-migrate.png[Opción de menú Migrar]
 [[take-a-snapshot-now]]
 == Toma una instantánea ahora
 
-En cualquier momento, puede tomar una instantánea inmediata del plan de replicación.  Esta instantánea está incluida en las consideraciones de NetApp Disaster Recovery establecidas por el recuento de retención de instantáneas del plan de replicación.
+En cualquier momento, puedes obtener una instantánea inmediata del plan de replicación. Esta instantánea se incluye en las consideraciones de recuperación ante desastres definidas por el recuento de retención de instantáneas del plan de replicación.
 
-. Seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] junto al plan de replicación.
+. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] junto al plan de replicación.
 . Para tomar una instantánea inmediata de los recursos del plan de replicación, seleccione *Tomar instantánea ahora* en el menú Acciones del plan de replicación:
 +
 image::evs-rp-menu-take-snapshot-now.png[Opción de menú Tomar instantánea ahora]
@@ -153,7 +153,7 @@ image::evs-rp-menu-disable-enable.png[Deshabilitar/Habilitar opción de menú]
 
 Es posible que desees limpiar instantáneas antiguas que se hayan conservado en los sitios de origen y destino.  Esto puede suceder si se modifica el recuento de retención de instantáneas del plan de replicación.
 
-. Seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] junto al plan de replicación.
+. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] junto al plan de replicación.
 . Para eliminar estas instantáneas antiguas manualmente, seleccione *Limpiar instantáneas antiguas* en el menú Acciones del plan de replicación.
 +
 image::evs-rp-menu-cleanup-old-snapshots.png[Opción de menú Limpiar instantáneas antiguas]
@@ -167,7 +167,7 @@ image::evs-rp-menu-cleanup-old-snapshots.png[Opción de menú Limpiar instantán
 
 Dado que Disaster Recovery coordina las instantáneas de volúmenes de ONTAP, un administrador de almacenamiento de ONTAP puede eliminar directamente las instantáneas mediante ONTAP System Manager, la CLI de ONTAP o las ONTAP REST APIs sin que el servicio lo sepa. Disaster Recovery elimina automáticamente cada 24 horas cualquier instantánea del origen que no esté en el clúster de destino. Puedes eliminar instantáneas manualmente cuando lo necesites. Esta función te permite asegurarte de que las instantáneas sean coherentes en todos los sitios.
 
-. Seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] junto al plan de replicación.
+. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] junto al plan de replicación.
 . Para eliminar instantáneas del clúster de origen que no existen en el clúster de destino, seleccione *Reconciliar instantáneas* en el menú Acciones del plan de replicación.
 +
 image::evs-rp-menu-reconcile-snapshots.png[Opción de menú Conciliar instantáneas]
@@ -181,7 +181,7 @@ image::evs-rp-menu-reconcile-snapshots.png[Opción de menú Conciliar instantán
 
 Si el plan de replicación ya no es necesario, puede eliminarlo.
 
-. Seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] junto al plan de replicación.
+. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] junto al plan de replicación.
 . Para eliminar el plan de replicación, seleccione *Eliminar* en el menú contextual del plan de replicación.
 +
 image::evs-rp-menu-delete.png[Eliminar opción de menú]
@@ -195,7 +195,7 @@ image::evs-rp-menu-delete.png[Eliminar opción de menú]
 
 Se realizan dos operaciones de forma automática según una programación regular: conmutaciones por error de prueba y comprobaciones de cumplimiento.
 
-. Seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] junto al plan de replicación.
+. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] junto al plan de replicación.
 . Para cambiar estos programas para cualquiera de estas dos operaciones, seleccione *Editar programas* para el plan de replicación.
 +
 image::evs-rp-menu-edit-schedules.png[Opción de menú Editar horarios]
@@ -221,7 +221,7 @@ image::evs-rp-edit-compliance-check-schedule.png[Cronograma de verificación de 
 Las conmutaciones por error de prueba se ejecutan manualmente de forma predeterminada.  Puede programar conmutaciones por error de pruebas automáticas, lo que ayuda a garantizar que sus planes de replicación funcionen como se espera.  Para obtener más información sobre el proceso de conmutación por error de prueba, consultelink:../use/failover.html["Probar el proceso de conmutación por error"] .
 
 .Pasos para programar conmutaciones por error de pruebas
-. Seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] junto al plan de replicación.
+. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] junto al plan de replicación.
 . Seleccione *Ejecutar conmutación por error*.
 . Marque la casilla de verificación *Ejecutar conmutaciones por error de prueba según un cronograma*.
 . (Opcional) Marque la opción *Usar instantánea a pedido para conmutación por error de prueba programada*.

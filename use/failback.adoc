@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: use/failback.html 
-keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter 
+keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter, kubernetes, trident protect, openshift 
 summary: NetApp Disaster Recovery es un servicio de recuperación ante desastres basado en la nube que automatiza los flujos de trabajo de recuperación ante desastres. 
 ---
-= Regrese las aplicaciones a la fuente original con NetApp Disaster Recovery
+= Conmutación por recuperación al sitio de origen con NetApp Disaster Recovery
 :hardbreaks:
 :allow-uri-read: 
 :icons: font
@@ -21,14 +21,14 @@ Una vez resuelta la situación de emergencia, revierte desde el sitio de recuper
 [[about-failback]]
 == Acerca de la recuperación
 
-En la recuperación tras un fallo (failback), NetApp Disaster Recovery replica (resincroniza) cualquier cambio de vuelta a la máquina virtual de origen original antes de invertir la dirección de la replicación. Este proceso comienza después de que una relación haya pasado al destino tras un fallo e implica los siguientes pasos:
+En la recuperación tras un fallo (failback), NetApp Disaster Recovery replica (resincroniza) cualquier cambio de vuelta a las cargas de trabajo de origen originales antes de invertir la dirección de la replicación. Este proceso se inicia después de que una relación haya realizado una conmutación por error al destino e implica los siguientes pasos. Las cargas de trabajo de Kubernetes siguen la misma secuencia que las de VMware; los detalles específicos de VMware se indican entre paréntesis.
 
 * Realice una verificación de cumplimiento en el sitio recuperado.
-* Actualice la información de vCenter para cada clúster de vCenter identificado como ubicado en el sitio recuperado.
-* En el sitio de destino, apague y anule el registro de las máquinas virtuales y desmonte los volúmenes.
+* Actualiza la información de detección de cada clúster de vCenter o clúster de Kubernetes identificado como ubicado en el sitio recuperado.
+* En el sitio de destino, detén las cargas de trabajo protegidas (en el caso de VMware, apaga las máquinas virtuales y anula su registro) y desmonta los volúmenes.
 * Romper la relación SnapMirror en la fuente original para que pueda leer y escribir.
 * Vuelva a sincronizar la relación SnapMirror para revertir la replicación.
-* Encienda y registre las máquinas virtuales de origen y monte los volúmenes en el origen.
+* Inicia las cargas de trabajo protegidas en el origen (en el caso de VMware, enciende y registra las máquinas virtuales de origen) y monta los volúmenes en el origen.
 
 
 
@@ -36,7 +36,7 @@ En la recuperación tras un fallo (failback), NetApp Disaster Recovery replica (
 [[before-you-begin]]
 == Antes de empezar
 
-Si utilizas la protección basada en almacenes de datos, es posible que se añadan máquinas virtuales al almacén de datos durante la conmutación por error. Si esto ha ocurrido, asegúrate de proporcionar la información de asignación adicional para estas máquinas virtuales antes de iniciar la conmutación de retorno. Para editar la asignación de recursos, consulta link:manage.html#manage-replication-plans["Administrar planes de replicación"].
+Para las cargas de trabajo de VMware, si usas protección basada en datastore, es posible que se agreguen máquinas virtuales al datastore durante la conmutación por error. Si esto ha ocurrido, asegúrate de proporcionar la información de asignación adicional para estas máquinas virtuales antes de iniciar la conmutación de retorno. Para editar la asignación de recursos, consulta link:manage.html#manage-replication-plans["Administrar planes de replicación"].
 
 
 
@@ -48,12 +48,12 @@ Si utilizas la protección basada en almacenes de datos, es posible que se añad
 .vCenter
 --
 .Pasos
-. En el menú NetApp Disaster Recovery , seleccione *Planes de replicación*.
+. Desde el menú Disaster Recovery, selecciona *Replication plans*.
 . En el menú desplegable, establece el filtro en *VMware*.
 +
 image::site-type-toggle.png[Captura de pantalla del conmutador de tipo de sitio]
 
-. Identifica el plan de replicación que deseas revertir. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"], pasa el cursor por encima de *Recuperar* y luego selecciona *Revertir*.
+. Identifica el plan de replicación que deseas revertir. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"], pasa el cursor por encima de *Recuperar* y luego selecciona *Revertir*.
 . Elige la instantánea del almacén de datos de la que quieres recuperar. Selecciona *Take snapshot now* para iniciar una nueva instantánea o *Select* para elegir entre las instantáneas disponibles.
 +
 
@@ -70,12 +70,12 @@ Para supervisar el progreso del trabajo, seleccione *Supervisión del trabajo* e
 --
 .Kubernetes
 --
-. En el menú NetApp Disaster Recovery , seleccione *Planes de replicación*.
+. Desde el menú Disaster Recovery, selecciona *Replication plans*.
 . En el menú desplegable, filtra a planes de replicación *Kubernetes*.
 +
 image::site-type-toggle.png[Captura de pantalla del conmutador de tipo de sitio]
 
-. Identifica el plan de replicación que deseas revertir. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"], pasa el cursor por encima de *Recuperar* y luego selecciona *Revertir*.
+. Identifica el plan de replicación que deseas revertir. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"], pasa el cursor por encima de *Recuperar* y luego selecciona *Revertir*.
 . Elige la instantánea del clúster del que quieres recuperar. Selecciona *Take snapshot now* para iniciar una nueva instantánea o *Use latest snapshot* para usar la instantánea más reciente y exitosa.
 . Introduce "Failback" para confirmar la operación y luego selecciona *Failback*.
 

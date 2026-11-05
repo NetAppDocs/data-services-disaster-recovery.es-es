@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: use/failover.html 
-keywords: disaster recovery, bluexp disaster recovery, failover, replicate, fail over, vmware, vcenter 
+keywords: disaster recovery, bluexp disaster recovery, failover, replicate, fail over, vmware, vcenter, kubernetes, trident protect, openshift 
 summary: NetApp Disaster Recovery es un servicio de recuperación ante desastres basado en la nube que automatiza los flujos de trabajo de recuperación ante desastres. 
 ---
 = Conmute por error aplicaciones a un sitio remoto con NetApp Disaster Recovery
@@ -23,15 +23,15 @@ La recuperación ante desastres también permite realizar pruebas de conmutació
 [[about-this-task]]
 == Acerca de esta tarea
 
-Durante la conmutación por error, NetApp Disaster Recovery utiliza de forma predeterminada la copia de instantánea más reciente de SnapMirror, aunque puedes seleccionar una instantánea específica de un momento específico (según la política de retención de SnapMirror). Usa la opción de momento específico si las réplicas más recientes están comprometidas, por ejemplo, durante un ataque de ransomware.
+Durante la conmutación por error, Disaster Recovery usa de forma predeterminada la copia de Snapshot más reciente de SnapMirror, aunque puedes seleccionar una Snapshot específica de una instantánea de momento específico (según la política de retención de SnapMirror). Usa la opción de momento específico si las réplicas más recientes están comprometidas, por ejemplo, durante un ataque de ransomware.
 
 Este proceso difiere dependiendo de si el sitio de producción está en buen estado y si está realizando una conmutación por error al sitio de recuperación ante desastres por motivos distintos a una falla crítica de la infraestructura:
 
-* Falla crítica del sitio de producción donde el vCenter de origen o el clúster ONTAP no son accesibles: NetApp Disaster Recovery le permite seleccionar cualquier instantánea disponible desde la cual restaurar.
+* Fallo crítico del sitio de producción en el que no se puede acceder al vCenter de origen, al clúster de Kubernetes o al clúster de ONTAP: Disaster Recovery te permite seleccionar cualquier snapshot disponible desde la que restaurar.
 * El entorno de producción está en buen estado: puede "Tomar una instantánea ahora" o seleccionar una instantánea creada previamente.
 
 
-Este procedimiento rompe la relación de replicación, coloca las máquinas virtuales de origen de vCenter fuera de línea, registra los volúmenes como almacenes de datos en el vCenter de recuperación ante desastres, reinicia las máquinas virtuales protegidas utilizando las reglas de conmutación por error del plan y habilita la lectura/escritura en el sitio de destino.
+Este procedimiento interrumpe la relación de replicación, desconecta las cargas de trabajo de origen, hace que los volúmenes replicados estén disponibles en el sitio de recuperación ante desastres, reinicia las cargas de trabajo protegidas siguiendo las reglas de conmutación por error del plan y habilita la lectura/escritura en el sitio de destino. En el caso de las cargas de trabajo de VMware, el servicio pone fuera de línea las VM de origen del vCenter, registra los volúmenes como datastores en el vCenter de recuperación ante desastres y reinicia las VM protegidas. Las cargas de trabajo de Kubernetes siguen la secuencia equivalente para sus aplicaciones y volúmenes persistentes.
 
 
 
@@ -40,15 +40,15 @@ Este procedimiento rompe la relación de replicación, coloca las máquinas virt
 
 Antes de llevar a cabo una conmutación por error en directo, puedes realizar una prueba para comprobar que todo está listo. Las cargas de trabajo permanecen en línea durante el proceso de prueba.
 
-Durante una prueba de conmutación por error, Disaster Recovery crea temporalmente máquinas virtuales. Disaster Recovery asigna un almacén de datos temporal que respalda el volumen FlexClone a los hosts ESXi.
+Durante una prueba de conmutación por error de cargas de trabajo de VMware, Disaster Recovery crea VMs de forma temporal. Disaster Recovery asigna un almacén de datos temporal que respalda el volumen FlexClone a los hosts ESXi. Una prueba de conmutación por error de cargas de trabajo de Kubernetes sigue la secuencia equivalente para las aplicaciones protegidas y los volúmenes persistentes en el clúster de destino.
 
 Este proceso no consume capacidad física adicional en el almacenamiento ONTAP local ni en FSx para el almacenamiento ONTAP de NetApp en AWS. El volumen de origen original no se modifica y los trabajos de réplica pueden continuar incluso durante la recuperación ante desastres.
 
-Cuando termines la prueba, debes reiniciar las máquinas virtuales con la opción *Limpiar prueba*. Aunque esto es recomendable, no es obligatorio.
+Cuando completes la prueba, te recomendamos restablecer el entorno de prueba con la opción *Clean up test*.
 
 Una operación de conmutación por error de prueba _no_ afecta las cargas de trabajo de producción, la relación SnapMirror utilizada en el sitio de prueba y las cargas de trabajo protegidas que deben seguir funcionando normalmente.
 
-Para una conmutación por error de prueba, Disaster Recovery realiza las siguientes operaciones:
+En caso de una conmutación por error de prueba, Disaster Recovery lleva a cabo las siguientes operaciones.
 
 * Realice comprobaciones previas en el clúster de destino y la relación SnapMirror .
 * Cree un nuevo volumen FlexClone a partir de la instantánea seleccionada para cada volumen ONTAP protegido en el clúster ONTAP del sitio de destino.
@@ -62,9 +62,9 @@ Para una conmutación por error de prueba, Disaster Recovery realiza las siguien
 .Pasos
 . Iniciar sesión en el https://console.netapp.com/["NetApp Console"^] .
 . Desde el panel de navegación izquierdo de la NetApp Console , seleccione *Protección* > *Recuperación ante desastres*.
-. En el menú NetApp Disaster Recovery , seleccione *Planes de replicación*.
+. Desde el menú Disaster Recovery, selecciona *Replication plans*.
 . Seleccione el plan de replicación.
-. A la derecha, seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] y seleccione *Probar conmutación por error*.
+. A la derecha, selecciona la opción *Actions* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] y selecciona *Test failover*.
 . En la página Test failover, elige la instantánea para el test failover: selecciona **Take snapshot now** o **Select** para elegir una instantánea existente. Si eliges **Select**, elige la instantánea existente.
 +
 A continuación, escribe “Test failover” y selecciona *Test failover*.
@@ -77,12 +77,12 @@ A continuación, escribe “Test failover” y selecciona *Test failover*.
 [[clean-up-the-test-environment-after-a-failover-test]]
 == Limpiar el entorno de prueba después de una prueba de conmutación por error
 
-Una vez finalizada la prueba de conmutación por error, debe limpiar el entorno de prueba.  Este proceso elimina las máquinas virtuales temporales de la ubicación de prueba, los FlexClones y los almacenes de datos temporales.
+Cuando termine la prueba de conmutación por error, debes limpiar el entorno de prueba. Este proceso elimina los recursos de prueba temporales y los FlexClones de la ubicación de prueba. En el caso de las cargas de trabajo de VMware, esto incluye las máquinas virtuales temporales y los datastores temporales.
 
 .Pasos
-. En el menú NetApp Disaster Recovery , seleccione *Planes de replicación*.
+. Desde el menú Disaster Recovery, selecciona *Replication plans*.
 . Seleccione el plan de replicación.
-. A la derecha, seleccione la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] Luego *Limpiar prueba de conmutación por error*.
+. A la derecha, selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] y luego *Limpiar prueba de conmutación por error*.
 . En la página de prueba de conmutación por error, ingrese "Limpiar conmutación por error" y luego seleccione *Limpiar prueba de conmutación por error*.
 
 
@@ -91,9 +91,9 @@ Una vez finalizada la prueba de conmutación por error, debe limpiar el entorno 
 [[fail-over-the-source-site-to-a-disaster-recovery-site]]
 == Conmutar por error el sitio de origen a un sitio de recuperación ante desastres
 
-Si se produce un desastre, realiza una conmutación por error de tu entorno VMware local principal, según sea necesario, a otro entorno VMware local o a VMware Cloud on AWS con FSx para NetApp ONTAP.
+Si se produce un desastre, conmuta por error tu sitio principal al sitio de recuperación ante desastres cuando lo necesites. Para las cargas de trabajo de VMware, puedes conmutar por error tu sitio principal de VMware local a otro sitio de VMware local o a VMware Cloud on AWS con FSx for NetApp ONTAP. Para las cargas de trabajo de Kubernetes, conmutas por error al clúster de destino del plan de replicación.
 
-El proceso de conmutación por error implica las siguientes operaciones:
+El proceso de conmutación por error implica las siguientes operaciones. Las operaciones que hacen referencia a vCenter, máquinas virtuales o almacenes de datos se aplican a las cargas de trabajo de VMware; las cargas de trabajo de Kubernetes siguen las operaciones equivalentes para sus aplicaciones y volúmenes persistentes:
 
 * Disaster Recovery realiza comprobaciones previas en el clúster de destino y en la relación SnapMirror .
 * Si seleccionó la última instantánea, se realiza la actualización de SnapMirror para replicar los últimos cambios.
@@ -109,7 +109,7 @@ El proceso de conmutación por error implica las siguientes operaciones:
 
 
 
-TIP: Después de que comienza la conmutación por error, puedes ver las máquinas virtuales recuperadas en el vCenter del sitio de recuperación de desastres (máquinas virtuales, redes y almacenes de datos). Por defecto, las máquinas virtuales se recuperan en la carpeta Workload.
+TIP: Para las cargas de trabajo de VMware, después de que se inicie el failover, puedes ver las máquinas virtuales recuperadas en el vCenter del sitio de recuperación ante desastres (máquinas virtuales, redes y datastores). De forma predeterminada, las máquinas virtuales se recuperan en la carpeta Workload.
 
 [role="tabbed-block"]
 ====
@@ -118,13 +118,13 @@ TIP: Después de que comienza la conmutación por error, puedes ver las máquina
 En el caso de los planes de replicación basados en almacenes de datos, si agregó y descubrió máquinas virtuales pero no proporcionó detalles de mapeo, esas máquinas virtuales se incluyen en la conmutación por error. La conmutación por error fallará con una notificación en los trabajos. Debe proporcionar los detalles de asignación para completar la conmutación por error con éxito.
 
 .Pasos
-. En el menú NetApp Disaster Recovery , seleccione *Planes de replicación*.
+. Desde el menú Disaster Recovery, selecciona *Replication plans*.
 . En el menú desplegable, filtra a los planes de replicación de *vCenter*.
 +
 image::site-type-toggle.png[Captura de pantalla del conmutador de tipo de sitio]
 
 . Seleccione el plan de replicación.
-. A la derecha, selecciona la opción *Actions* image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"], pasa el mouse por encima de *Recover* y luego selecciona *Fail over*.
+. A la derecha, selecciona la opción *Actions* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"], pasa el mouse por encima de *Recover* y luego selecciona *Fail over*.
 +
 image:dr-plan-failover3.png["Página de conmutación por error"]
 
@@ -140,7 +140,7 @@ NOTE: Al seleccionar una línea de base de instantáneas específica, las instan
 
 
 . Selecciona *Forzar conmutación por error* si deseas que la conmutación por error continúe incluso cuando el servicio detecte un error que, en condiciones normales, la bloquearía.
-. Selecciona *Skip protection* si quieres que el servicio no cree automáticamente una relación de protección inversa SnapMirror después de una conmutación por error del plan de replicación. Esto es útil si quieres realizar operaciones adicionales en el sitio restaurado antes de volver a ponerlo en línea dentro de NetApp Disaster Recovery.
+. Selecciona *Omitir protección* si quieres evitar que el servicio cree automáticamente una relación de protección de SnapMirror inversa después de una conmutación por error del plan de replicación. Esto es útil si quieres realizar operaciones adicionales en el sitio restaurado antes de volver a ponerlo en línea en Disaster Recovery.
 +
 
 TIP: Puede establecer protección inversa seleccionando *Proteger recursos* en el menú Acciones del plan de replicación.  Esto intenta crear una relación de replicación inversa para cada volumen del plan.  Puede ejecutar este trabajo repetidamente hasta que se restablezca la protección.  Cuando se restablezca la protección, puede iniciar una conmutación por error de la forma habitual.
@@ -153,13 +153,13 @@ TIP: Puede establecer protección inversa seleccionando *Proteger recursos* en e
 --
 .Kubernetes
 --
-. En el menú NetApp Disaster Recovery , seleccione *Planes de replicación*.
+. Desde el menú Disaster Recovery, selecciona *Replication plans*.
 . En el menú desplegable, filtra a planes de replicación *Kubernetes*.
 +
 image::site-type-toggle.png[Captura de pantalla del conmutador de tipo de sitio]
 
 . Seleccione el plan de replicación.
-. A la derecha, selecciona la opción *Actions* image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"], pasa el mouse por encima de *Recover* y luego selecciona *Fail over*.
+. A la derecha, selecciona la opción *Actions* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"], pasa el mouse por encima de *Recover* y luego selecciona *Fail over*.
 . Elige la copia de instantánea que quieres usar para la conmutación por error:
 +
 ** Selecciona *Realizar instantánea ahora* para crear una instantánea totalmente nueva que se copiará al clúster de destino.
@@ -171,7 +171,7 @@ NOTE: Al seleccionar una línea de base de instantáneas específica, las instan
 
 
 
-. Selecciona *Omitir protección* si quieres que NetApp Disaster Recovery no cree automáticamente una relación de protección inversa de SnapMirror después de una conmutación por error del plan de replicación. Esto es útil si quieres realizar operaciones adicionales en el sitio restaurado antes de volver a ponerlo en línea dentro de NetApp Disaster Recovery.
+. Selecciona *Skip protection* si quieres que Disaster Recovery no cree automáticamente una relación de protección de SnapMirror inversa tras una conmutación por error de un plan de replicación. Esto resulta útil si quieres realizar operaciones adicionales en el sitio restaurado antes de volver a ponerlo en línea en Disaster Recovery.
 . Introduce "Failover" para confirmar la acción y luego selecciona *Failover*.
 
 

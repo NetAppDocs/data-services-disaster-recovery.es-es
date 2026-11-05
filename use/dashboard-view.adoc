@@ -4,7 +4,7 @@ permalink: use/dashboard-view.html
 keywords: disaster recovery remediate, disaster recovery, failover, failback, replication, bluexp, netapp 
 summary: NetApp Disaster Recovery es un servicio de recuperación ante desastres basado en la nube que automatiza los flujos de trabajo de recuperación ante desastres. 
 ---
-= Consulta el estado de la salud del plan y la protección de la carga de trabajo en NetApp Disaster Recovery
+= Consulta el estado y la protección del plan en NetApp Disaster Recovery
 :hardbreaks:
 :allow-uri-read: 
 :icons: font
@@ -26,9 +26,9 @@ La página *Cargas de trabajo* ofrece listados detallados de cada carga de traba
 == Consultar el estado de salud y protección en el panel de control
 
 .Pasos
-. Desde el menú NetApp Disaster Recovery , seleccione *Panel de control*.
+. En el menú «Disaster Recovery», selecciona *Dashboard*.
 +
-image:dr-dashboard.png["Panel de NetApp Disaster Recovery"]
+image:dr-dashboard.png["Panel de control de Disaster Recovery"]
 
 . Revisa la información sobre salud que aparece en el panel de control:
 +
@@ -91,7 +91,7 @@ Utiliza la página «Cargas de trabajo» para consultar el estado de protección
 
 |===
 .Pasos
-. En el menú NetApp Disaster Recovery, selecciona *Cargas de trabajo*.
+. En el menú Disaster Recovery, selecciona *Workloads*.
 . En el menú desplegable, selecciona el filtro para ver las cargas de trabajo *vCenter* o *Kubernetes*.
 +
 image::site-type-toggle.png[Captura de pantalla del conmutador de tipo de sitio]

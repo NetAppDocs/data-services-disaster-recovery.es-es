@@ -4,14 +4,14 @@ permalink: reference/evs-deploy-guide-enable-draas.html
 keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter,amazon elastic vmware service 
 summary: Introducción de NetApp Disaster Recovery mediante Amazon EVS y Amazon FSx for NetApp ONTAP.  NetApp Disaster Recovery es un producto con licencia que debe adquirirse antes de poder usarse.  Existen varios tipos de licencias y varias formas de adquirirlas. 
 ---
-= Agregue el servicio NetApp Disaster Recovery a su cuenta de NetApp Console para Amazon EVS
+= Añade NetApp Disaster Recovery a tu cuenta de NetApp Console para Amazon EVS
 :allow-uri-read: 
 
 
 [role="lead"]
 NetApp Disaster Recovery es un producto con licencia que debe adquirirse antes de poder usarse.  Existen varios tipos de licencias y varias formas de adquirirlas.  Una licencia le da derecho a proteger una cantidad específica de datos durante un período de tiempo específico.
 
-Para obtener más información sobre las licencias de NetApp Disaster Recovery , consultelink:../get-started/dr-licensing.html["Configurar licencias para NetApp Disaster Recovery"] .
+Para obtener más información sobre las licencias de recuperación ante desastres, consulta link:../get-started/dr-licensing.html["Configura las licencias de Disaster Recovery"].
 
 
 
@@ -20,8 +20,8 @@ Para obtener más información sobre las licencias de NetApp Disaster Recovery ,
 
 Hay dos tipos de licencia principales:
 
-* NetApp ofrece unalink:../get-started/dr-licensing.html["Licencia de prueba de 30 días"] que puede utilizar para evaluar NetApp Disaster Recovery utilizando sus recursos ONTAP y VMware.  Esta licencia proporciona 30 días de uso para una cantidad ilimitada de capacidad protegida.
-* Compre una licencia de producción si desea protección contra desastres más allá del período de prueba de 30 días.  Esta licencia se puede comprar a través de los mercados de cualquiera de los socios de nube de NetApp, pero para esta guía, recomendamos que compre su licencia de mercado para NetApp Disaster Recovery utilizando Amazon AWS Marketplace.  Para obtener más información sobre cómo comprar una licencia a través de Amazon Marketplace, consultelink:../get-started/dr-licensing.html["Suscríbete a través de AWS Marketplace"] .
+* NetApp ofrece una link:../get-started/dr-licensing.html["Licencia de prueba de 30 días"] que puedes usar para evaluar Disaster Recovery con tus recursos de ONTAP y VMware. Esta licencia ofrece 30 días de uso para una cantidad ilimitada de capacidad protegida.
+* Adquiere una licencia de producción si quieres protección de DR más allá del periodo de prueba de 30 días. Esta licencia se puede adquirir a través de los marketplaces de cualquiera de los socios cloud de NetApp, pero para esta guía te recomendamos que adquieras tu licencia para Disaster Recovery a través de Amazon AWS Marketplace. Para obtener más información sobre cómo adquirir una licencia a través de Amazon Marketplace, consulta link:../get-started/dr-licensing.html["Suscríbete a través de AWS Marketplace"].
 
 
 
@@ -31,7 +31,7 @@ Hay dos tipos de licencia principales:
 
 Antes de comprar su licencia, debe comprender cuánta capacidad de almacenamiento de ONTAP necesita proteger.  Una de las ventajas de utilizar el almacenamiento NetApp ONTAP es la alta eficiencia con la que NetApp almacena sus datos.  Todos los datos almacenados en un volumen ONTAP (como un almacén de datos VMware que aloja máquinas virtuales) se almacenan de manera altamente eficiente.  ONTAP utiliza de forma predeterminada tres tipos de eficiencia de almacenamiento al escribir datos en el almacenamiento físico: compactación, deduplicación y compresión.  El resultado neto es una eficiencia de almacenamiento de entre 1,5:1 y 4:1, dependiendo de los tipos de datos que se almacenen.  De hecho, NetApp ofrece una https://www.netapp.com/media/79014-ng-937-Efficiency-Guarantee-Customer-Flyer.pdf["garantía de eficiencia de almacenamiento"^] para ciertas cargas de trabajo.
 
-Esto puede beneficiarlo porque NetApp Disaster Recovery calcula la capacidad para fines de licencia después de que se aplican todas las eficiencias de almacenamiento de ONTAP .  Por ejemplo, supongamos que ha aprovisionado un almacén de datos NFS de 100 terabytes (TiB) dentro de vCenter para alojar 100 máquinas virtuales que desea proteger mediante el servicio.  Además, supongamos que cuando los datos se escriben en el volumen ONTAP , las técnicas de eficiencia de almacenamiento aplicadas automáticamente dan como resultado que esas máquinas virtuales consuman solo 33 TiB (eficiencia de almacenamiento de 3:1).  NetApp Disaster Recovery solo necesita una licencia de 33 TiB, no de 100 TiB.  Esto puede representar un beneficio muy grande para el costo total de propiedad de su solución de DR en comparación con otras soluciones de DR.
+Esto puede beneficiarte porque Disaster Recovery calcula la capacidad a efectos de la licencia después de que se apliquen todas las eficiencias de almacenamiento de ONTAP. Por ejemplo, supongamos que has aprovisionado un datastore NFS de 100 terabytes (TiB) en vCenter para alojar 100 VMs que quieres proteger con el servicio. Además, supongamos que, cuando los datos se escriben en el volumen de ONTAP, las técnicas de eficiencia de almacenamiento aplicadas automáticamente hacen que esas VMs consuman solo 33TiB (eficiencia de almacenamiento 3:1). Solo necesitas licencia de Disaster Recovery para 33TiB, no para 100TiB. Esto puede suponer una ventaja muy importante en el coste total de propiedad de tu solución de DR en comparación con otras soluciones de DR.
 
 .Pasos
 . Para determinar cuántos datos se consumen en cada volumen que aloja un almacén de datos VMware que se va a proteger, determine el consumo de capacidad en disco ejecutando el comando CLI de ONTAP para cada volumen: `volume show-space -volume < _volume name_ > -vserver < _SVM name_ >` .

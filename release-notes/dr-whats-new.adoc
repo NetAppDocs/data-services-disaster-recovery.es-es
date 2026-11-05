@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: release-notes/dr-whats-new.html 
 keywords: disaster recovery, bluexp, disaster recovery, vmware, vcenter, draas, disaster 
-summary: NetApp Disaster Recovery es un servicio de recuperación de desastres basado en cloud que automatiza los flujos de trabajo de recuperación de desastres. Con NetApp Disaster Recovery, puedes replicar tus cargas de trabajo VMware locales que ejecutan almacenamiento ONTAP en un centro de datos VMware definido por software en clouds públicos como un sitio de recuperación de desastres usando el almacenamiento en cloud NetApp. 
+summary: NetApp Disaster Recovery es un servicio de recuperación ante desastres basado en cloud que automatiza los flujos de trabajo de recuperación ante desastres. Con NetApp Disaster Recovery, puedes replicar tus cargas de trabajo locales de VMware y Kubernetes que se ejecutan en almacenamiento ONTAP a un sitio de recuperación ante desastres. 
 ---
 = Novedades en NetApp Disaster Recovery
 :hardbreaks:
@@ -1079,7 +1079,7 @@ Aquí te explicamos cómo:
 [[05-july-2024]]
 == 5 de julio de 2024
 
-Esta versión de NetApp Disaster Recovery incluye las siguientes actualizaciones:
+Esta versión de Disaster Recovery incluye las siguientes actualizaciones:
 
 
 
@@ -1146,16 +1146,16 @@ Referirse a https://docs.netapp.com/us-en/data-services-disaster-recovery/use/ma
 [[updates-to-prerequisite-information]]
 === Actualizaciones de la información de prerrequisitos
 
-Se ha actualizado la información sobre los requisitos previos de NetApp Disaster Recovery .
+Hemos actualizado la información sobre los requisitos previos para la recuperación ante desastres.
 
-Referirse a https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-prerequisites.html["Requisitos previos de NetApp Disaster Recovery"] .
+Consulta https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-prerequisites.html["Requisitos previos para la recuperación ante desastres"].
 
 
 
 [[15-may-2024]]
 == 15 de mayo de 2024
 
-Esta versión de NetApp Disaster Recovery incluye las siguientes actualizaciones:
+Esta versión de Disaster Recovery incluye las siguientes actualizaciones:
 
 
 
@@ -1169,27 +1169,27 @@ Esta función ahora está disponible de forma general.  Anteriormente era una ve
 [[licensing-updates]]
 === Actualizaciones de licencias
 
-Con NetApp Disaster Recovery, puede registrarse para una prueba gratuita de 90 días, comprar una suscripción de pago por uso (PAYGO) con Amazon Marketplace o traer su propia licencia (BYOL), que es un archivo de licencia de NetApp (NLF) que obtiene de su representante de ventas de NetApp o del sitio de soporte de NetApp (NSS).
+Con Disaster Recovery, puedes registrarte para obtener una prueba gratuita de 90 días, comprar una suscripción de pago por uso (PAYGO) con Amazon Marketplace o Bring Your Own License (BYOL), que es un archivo de licencia de NetApp (NLF) que obtienes de tu representante de ventas de NetApp o del NetApp Support Site (NSS).
 
-Para obtener detalles sobre la configuración de licencias para NetApp Disaster Recovery, consultelink:../get-started/dr-licensing.html["Configurar licencias"] .
+Para obtener más información sobre cómo configurar las licencias para Disaster Recovery, consulta link:../get-started/dr-licensing.html["Configurar licencias"].
 
-https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Obtenga más información sobre NetApp Disaster Recovery"].
+https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Más información sobre Disaster Recovery"].
 
 
 
 [[05-march-2024]]
 == 5 de marzo de 2024
 
-Esta es la versión de disponibilidad general de NetApp Disaster Recovery, que incluye las siguientes actualizaciones.
+Esta es la versión de disponibilidad general de Disaster Recovery, que incluye las siguientes actualizaciones.
 
 
 
 [[licensing-updates]]
 === Actualizaciones de licencias
 
-Con NetApp Disaster Recovery, puede registrarse para una prueba gratuita de 90 días o traer su propia licencia (BYOL), que es un archivo de licencia de NetApp (NLF) que obtiene de su representante de ventas de NetApp .  Puede utilizar el número de serie de la licencia para activar el BYOL en las suscripciones de la NetApp Console .  Los cargos de NetApp Disaster Recovery se basan en la capacidad aprovisionada de los almacenes de datos.
+Con Disaster Recovery, puedes registrarte para una prueba gratuita de 90 días o usar Bring Your Own License (BYOL), que es un NetApp License File (NLF) que obtienes de tu representante de ventas de NetApp. Puedes usar el número de serie de la licencia para activar BYOL en las suscripciones de NetApp Console. Los cargos de Disaster Recovery se basan en la capacidad aprovisionada de los datastores.
 
-Para obtener detalles sobre la configuración de licencias para NetApp Disaster Recovery, consulte https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["Configurar licencias"] .
+Para obtener más información sobre cómo configurar las licencias para Disaster Recovery, consulta https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["Configurar licencias"].
 
 Para obtener detalles sobre la administración de licencias para *todos* los servicios de datos de la NetApp Console , consulte https://docs.netapp.com/us-en/console-licenses-subscriptions/task-manage-data-services-licenses.html["Administrar licencias para todos los servicios de datos de la NetApp Console"^] .
 
@@ -1207,7 +1207,7 @@ Para obtener más información, consulta https://docs.netapp.com/us-en/data-serv
 [[01-february-2024]]
 == 01 de febrero de 2024
 
-Esta versión preliminar de NetApp Disaster Recovery incluye las siguientes actualizaciones:
+Esta versión preliminar de Disaster Recovery incluye las siguientes actualizaciones:
 
 
 
@@ -1227,7 +1227,7 @@ Para obtener más información, consulta https://docs.netapp.com/us-en/data-serv
 [[custom-scripts]]
 === Scripts personalizados
 
-Ahora se pueden incluir como procesos posteriores a la conmutación por error.  Con scripts personalizados, puede hacer que NetApp Disaster Recovery ejecute su script después de un proceso de conmutación por error.  Por ejemplo, puede utilizar un script personalizado para reanudar todas las transacciones de la base de datos una vez completada la conmutación por error.
+Ahora se pueden incluir como procesos posteriores a la conmutación por error. Con scripts personalizados, puedes hacer que Disaster Recovery ejecute tu script después de un proceso de conmutación por error. Por ejemplo, puedes usar un script personalizado para reanudar todas las transacciones de bases de datos una vez completada la conmutación por error.
 
 Para más detalles, consulte https://docs.netapp.com/us-en/data-services-disaster-recovery/use/failover.html["Conmutación por error a un sitio remoto"] .
 
@@ -1236,7 +1236,7 @@ Para más detalles, consulte https://docs.netapp.com/us-en/data-services-disaste
 [[snapmirror-relationship]]
 === Relación de SnapMirror
 
-Ahora puede crear una relación SnapMirror mientras desarrolla el plan de replicación.  Anteriormente, era necesario crear la relación fuera de NetApp Disaster Recovery.
+Ahora puedes crear una relación SnapMirror mientras desarrollas el plan de replicación. Antes, tenías que crear la relación fuera de Disaster Recovery.
 
 Para obtener más información, consulta https://docs.netapp.com/us-en/data-services-disaster-recovery/use/task-replication-plan-vmware.html["Crear un plan de replicación"].
 
@@ -1245,7 +1245,7 @@ Para obtener más información, consulta https://docs.netapp.com/us-en/data-serv
 [[consistency-groups]]
 === Grupos de consistencia
 
-Al crear un plan de replicación, puede incluir máquinas virtuales de diferentes volúmenes y diferentes SVM.  NetApp Disaster Recovery crea una instantánea de grupo de consistencia incluyendo todos los volúmenes y actualiza todas las ubicaciones secundarias.
+Al crear un plan de replicación, puedes incluir VMs de diferentes volúmenes y diferentes SVMs. Disaster Recovery crea una Consistency Group Snapshot que incluye todos los volúmenes y actualiza todas las ubicaciones secundarias.
 
 Para obtener más información, consulta https://docs.netapp.com/us-en/data-services-disaster-recovery/use/task-replication-plan-vmware.html["Crear un plan de replicación"].
 
@@ -1272,7 +1272,7 @@ Para obtener más información, consulta https://docs.netapp.com/us-en/data-serv
 [[11-january-2024]]
 == 11 de enero de 2024
 
-Esta versión preliminar de NetApp Disaster Recovery incluye las siguientes actualizaciones:
+Esta versión preliminar de Disaster Recovery incluye las siguientes actualizaciones:
 
 
 
@@ -1281,33 +1281,33 @@ Esta versión preliminar de NetApp Disaster Recovery incluye las siguientes actu
 
 Con esta versión, podrás acceder a la información de otras páginas desde el Panel de Control más rápidamente.
 
-https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Obtenga más información sobre la NetApp Disaster Recovery"].
+https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Más información sobre la recuperación ante desastres"].
 
 
 
 [[20-october-2023]]
 == 20 de octubre de 2023
 
-Esta versión preliminar de NetApp Disaster Recovery incluye las siguientes actualizaciones.
+Esta versión preliminar de Disaster Recovery incluye las siguientes actualizaciones.
 
 
 
 [[protect-on-premises-nfs-based-vmware-workloads]]
 === Proteja las cargas de trabajo de VMware locales basadas en NFS
 
-Ahora, con NetApp Disaster Recovery, puede proteger sus cargas de trabajo VMware locales basadas en NFS contra desastres en otro entorno VMware local basado en NFS, además de la nube pública.  NetApp Disaster Recovery orquesta la finalización de los planes de recuperación ante desastres.
+Ahora, con Disaster Recovery, puedes proteger tus cargas de trabajo de VMware locales basadas en NFS frente a desastres en otro entorno VMware local basado en NFS, además de en la cloud pública. Disaster Recovery coordina la ejecución de los planes de recuperación ante desastres.
 
 
 NOTE: Con esta oferta de vista previa, NetApp se reserva el derecho de modificar los detalles, el contenido y el cronograma de la oferta antes de la disponibilidad general.
 
-https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Obtenga más información sobre NetApp Disaster Recovery"].
+https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Más información sobre Disaster Recovery"].
 
 
 
 [[27-september-2023]]
 == 27 de septiembre de 2023
 
-Esta versión preliminar de NetApp Disaster Recovery incluye las siguientes actualizaciones:
+Esta versión preliminar de Disaster Recovery incluye las siguientes actualizaciones:
 
 
 
@@ -1327,7 +1327,7 @@ Referirse a https://docs.netapp.com/us-en/data-services-disaster-recovery/use/da
 +
 Consulta https://docs.netapp.com/us-en/data-services-disaster-recovery/use/task-replication-plan-vmware.html["Crear un plan de replicación"].
 
-* *Mejoras de red*: al asignar redes entre ubicaciones de origen y destino en la sección de máquinas virtuales del plan de replicación, NetApp Disaster Recovery ahora ofrece dos opciones: DHCP o IP estática. Anteriormente solo se admitía DHCP. Para las direcciones IP estáticas, configure la subred, la puerta de enlace y los servidores DNS. Además, ahora puedes ingresar credenciales para máquinas virtuales.
+* *Mejoras en la red*: al configurar la red entre las ubicaciones de origen y destino en la sección de máquinas virtuales del plan de replicación, Disaster Recovery ahora te ofrece dos opciones: DHCP o IP estática. Antes, solo se admitía DHCP. Para las IP estáticas, configuras la subred, la puerta de enlace y los servidores DNS. Además, ahora puedes introducir credenciales para las máquinas virtuales.
 +
 Consulta https://docs.netapp.com/us-en/data-services-disaster-recovery/use/task-replication-plan-vmware.html["Crear un plan de replicación"].
 
@@ -1355,15 +1355,15 @@ Consulta https://docs.netapp.com/us-en/data-services-disaster-recovery/use/task-
 
 
 
-[[netapp-disaster-recovery-preview]]
-=== Vista previa de NetApp Disaster Recovery
+[[disaster-recovery-preview]]
+=== Vista previa de Disaster Recovery
 
-La versión preliminar de NetApp Disaster Recovery es un servicio de recuperación ante desastres basado en la nube que automatiza los flujos de trabajo de recuperación ante desastres.  Inicialmente, con la vista previa de NetApp Disaster Recovery , puede proteger sus cargas de trabajo VMware locales basadas en NFS que ejecutan almacenamiento NetApp en VMware Cloud (VMC) en AWS con Amazon FSx para ONTAP.
+La versión preliminar de Disaster Recovery es un servicio de recuperación ante desastres basado en cloud que automatiza los flujos de trabajo de recuperación ante desastres. Inicialmente, con la versión preliminar de Disaster Recovery, puedes proteger tus cargas de trabajo de VMware locales basadas en NFS que se ejecutan en almacenamiento NetApp en VMware Cloud (VMC) en AWS con Amazon FSx for ONTAP.
 
 
 NOTE: Con esta oferta de vista previa, NetApp se reserva el derecho de modificar los detalles, el contenido y el cronograma de la oferta antes de la disponibilidad general.
 
-https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Obtenga más información sobre NetApp Disaster Recovery"].
+https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Más información sobre Disaster Recovery"].
 
 Esta versión incluye las siguientes actualizaciones:
 
@@ -1379,7 +1379,7 @@ Al crear un plan de recuperación ante desastres o de replicación, puedes añad
 [[replication-verification]]
 === Verificación de replicación
 
-Después de crear el plan de recuperación ante desastres o de replicación, identificar la recurrencia en el asistente e iniciar una replicación en un sitio de recuperación ante desastres, cada 30 minutos NetApp Disaster Recovery verifica que la replicación realmente se esté realizando de acuerdo con el plan. Puede supervisar el progreso en la página Monitor de trabajo. Referirse a https://docs.netapp.com/us-en/data-services-disaster-recovery/use/replicate.html["Replicar aplicaciones a otro sitio"] .
+Después de crear el plan de recuperación ante desastres o de replicación, tras identificar la periodicidad en el asistente e iniciar una replicación a un sitio de recuperación ante desastres, cada 30 minutos Disaster Recovery verifica que la replicación se esté produciendo realmente según el plan. Puedes supervisar el progreso en la página Job Monitor. Consulta  https://docs.netapp.com/us-en/data-services-disaster-recovery/use/replicate.html["Replicar aplicaciones a otro sitio"].
 
 
 
@@ -1400,13 +1400,13 @@ La página Monitor de trabajo ahora incluye una opción Actualizar para que pued
 [[18-may-2023]]
 == 18 de mayo de 2023
 
-Esta es la versión inicial de NetApp Disaster Recovery.
+Esta es la versión inicial de Disaster Recovery.
 
 
 
 [[cloud-based-disaster-recovery-service]]
 === Servicio de recuperación ante desastres basado en la nube
 
-NetApp Disaster Recovery es un servicio de recuperación ante desastres basado en la nube que automatiza los flujos de trabajo de recuperación ante desastres.  Inicialmente, con la vista previa de NetApp Disaster Recovery , puede proteger sus cargas de trabajo VMware locales basadas en NFS que ejecutan almacenamiento NetApp en VMware Cloud (VMC) en AWS con Amazon FSx para ONTAP.
+Disaster Recovery es un servicio de recuperación ante desastres basado en cloud que automatiza los flujos de trabajo de recuperación ante desastres. Inicialmente, con la versión preliminar de Disaster Recovery, puedes proteger tus cargas de trabajo de VMware locales basadas en NFS que se ejecutan en almacenamiento NetApp para VMware Cloud (VMC) en AWS con Amazon FSx for ONTAP.
 
-link:https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Obtenga más información sobre NetApp Disaster Recovery"].
+link:https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Más información sobre Disaster Recovery"].

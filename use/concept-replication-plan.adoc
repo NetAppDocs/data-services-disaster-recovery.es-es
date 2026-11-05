@@ -89,7 +89,7 @@ Si tienes previsto usar copias de seguridad gestionadas por la plataforma (es de
 [[disaster-recovery-managed-backups]]
 == Copias de seguridad gestionadas por Disaster Recovery
 
-Al utilizar las copias de seguridad gestionadas de NetApp Disaster Recovery, se aplican las siguientes directrices a las relaciones de SnapMirror creadas fuera de NetApp Disaster Recovery:
+Al usar las copias de seguridad gestionadas por Disaster Recovery, se aplican las siguientes directrices a las relaciones SnapMirror creadas fuera de Disaster Recovery:
 
 * Las relaciones de SnapMirror pueden admitir las políticas de replicación MirrorAll, MirrorVault, MirrorLatest y Asynchronous.
 * *No* programes actualizaciones para estas relaciones, ya que serán gestionadas por el servicio de NetApp Disaster Recovery.
@@ -104,7 +104,7 @@ Muchas máquinas virtuales alojan servidores de bases de datos como Oracle o Mic
 
 Las instantáneas consistentes con la aplicación garantizan que la base de datos esté en un estado consistente cuando se toma la instantánea.  Esto es importante porque garantiza que la base de datos pueda restaurarse a un estado consistente después de una operación de conmutación por error o recuperación.
 
-Los datos gestionados por el servidor de bases de datos pueden encontrarse en el mismo almacén de datos que la máquina virtual que aloja dicho servidor, o bien en un almacén de datos diferente. La siguiente tabla muestra las configuraciones compatibles con las instantáneas consistentes con las aplicaciones en NetApp Disaster Recovery:
+Los datos gestionados por el servidor de bases de datos pueden encontrarse en el mismo almacén de datos que la máquina virtual que aloja dicho servidor, o bien en un almacén de datos diferente. La siguiente tabla muestra las configuraciones compatibles con las instantáneas consistentes con las aplicaciones en Disaster Recovery:
 
 [cols="20,20,40a"]
 |===

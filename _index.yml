@@ -1,17 +1,18 @@
 ---
 indexpage:
   title: Documentación de NetApp Disaster Recovery
-  summary: Con NetApp Disaster Recovery, puedes replicar tus cargas de trabajo VMware
-    locales que se ejecutan en almacenamiento ONTAP a un centro de datos VMware definido
-    por software en una nube pública como sitio de recuperación ante desastres usando
-    almacenamiento en la nube NetApp.
-  keywords: disaster, disaster recovery, bluexp, replicate, replication, cloud storage
-  lead: La recuperación ante desastres en la nube es una forma resistente y rentable
-    de proteger las cargas de trabajo frente a interrupciones en el sitio y eventos
-    de corrupción de datos (por ejemplo, ransomware). Con NetApp Disaster Recovery,
-    puedes replicar tus cargas de trabajo de VMware locales que ejecutan almacenamiento
-    ONTAP en un centro de datos definido por software de VMware en una nube pública
-    o en otro sitio local como sitio de recuperación ante desastres.
+  summary: Con NetApp Disaster Recovery, puedes replicar tus cargas de trabajo locales
+    de VMware y Kubernetes que ejecutan almacenamiento ONTAP en un sitio de recuperación
+    ante desastres.
+  keywords: disaster, disaster recovery, bluexp, replicate, replication, cloud storage,
+    vmware, kubernetes, trident protect, openshift
+  lead: La recuperación ante desastres en la nube es una forma resiliente y rentable
+    de proteger las cargas de trabajo frente a caídas del sitio y eventos de corrupción
+    de datos (por ejemplo, ransomware). Con NetApp Disaster Recovery, puedes proteger
+    tus cargas de trabajo locales de VMware y Kubernetes que se ejecutan en almacenamiento
+    ONTAP replicándolas en un sitio de recuperación ante desastres, como otro sitio
+    local o, en el caso de las cargas de trabajo de VMware, un centro de datos de
+    VMware definido por software en una nube pública.
   tiles:
   - title: Empezar
     links:
@@ -29,7 +30,7 @@ indexpage:
       url: "/get-started/dr-faq.html"
   - title: Utilice NetApp Disaster Recovery
     links:
-    - title: Agregar vCenters a un sitio
+    - title: Agregar sitios
       url: "/use/sites-add.html"
     - title: Crear un plan de recuperación ante desastres de VMware
       url: "/use/task-replication-plan-vmware.html"

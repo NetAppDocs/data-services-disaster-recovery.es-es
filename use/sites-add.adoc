@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: use/sites-add.html 
-keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter 
-summary: Antes de poder crear un plan de recuperación ante desastres, debe agregar un sitio de vCenter principal y un sitio de recuperación ante desastres de vCenter de destino en NetApp Disaster Recovery. 
+keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter, kubernetes, trident protect, openshift 
+summary: Antes de poder crear un plan de recuperación, tienes que añadir un sitio principal y un sitio de recuperación ante desastres de destino, que puede ser un sitio de vCenter o un sitio de Kubernetes, en NetApp Disaster Recovery. 
 ---
 = Agrega sitios en NetApp Disaster Recovery
 :hardbreaks:
@@ -47,7 +47,7 @@ Después de agregar un sitio a NetApp Disaster Recovery, debes asociar recursos 
 Si agregó vCenters en versiones anteriores y desea personalizar la programación de detección, debe editar el sitio del servidor vCenter y configurar la programación.
 
 
-TIP: NetApp Disaster Recovery realiza el descubrimiento una vez cada 24 horas. Después de configurar un sitio, puedes editar más tarde el vCenter o el clúster de Kubernetes para personalizar el horario de descubrimiento que se adapte a tus necesidades. Por ejemplo, si tienes un gran número de máquinas virtuales, puedes configurar el horario de descubrimiento para que se ejecute cada 23 horas y 59 minutos. Si tienes un número reducido de máquinas virtuales, puedes configurar el horario de descubrimiento para que se ejecute cada 12 horas. El intervalo mínimo es de 30 minutos y el máximo es de 24 horas.
+TIP: Disaster Recovery realiza el descubrimiento una vez cada 24 horas. Después de configurar un sitio, puedes editar más tarde el clúster de vCenter o Kubernetes para personalizar la programación del descubrimiento según tus necesidades. Por ejemplo, si tienes un gran número de VMs, puedes configurar la programación del descubrimiento para que se ejecute cada 23 horas y 59 minutos. Si tienes un número reducido de VMs, puedes configurar la programación del descubrimiento para que se ejecute cada 12 horas. El intervalo mínimo es de 30 minutos y el máximo es de 24 horas.
 
 Primero debe realizar algunos descubrimientos manuales para obtener la información más actualizada sobre su entorno.  Después de esto, puedes configurar el cronograma para que se ejecute automáticamente.
 
@@ -125,7 +125,7 @@ image:sites-list2.png["Captura de pantalla de la página del sitio"]
 
 
 
-Una vez agregados los vCenters, NetApp Disaster Recovery realiza un descubrimiento profundo de los entornos de vCenter, incluidos los clústeres de vCenter, los hosts ESXi, los almacenes de datos, la superficie de almacenamiento, los detalles de las máquinas virtuales, las réplicas de SnapMirror y las redes de máquinas virtuales.
+Una vez añadidos vCenters, Disaster Recovery realiza un análisis exhaustivo de los entornos de vCenter, incluidos los clústeres de vCenter, los hosts ESXi, los datastores, el espacio de almacenamiento utilizado, los detalles de las máquinas virtuales, las réplicas de SnapMirror y las redes de las máquinas virtuales.
 
 --
 .Kubernetes
@@ -160,7 +160,7 @@ Después de añadir recursos, selecciona *Monitorización de trabajos* para segu
 
 Puede administrar direcciones IP en operaciones de conmutación por error mediante la asignación de subredes, lo que le permite agregar subredes para cada vCenter.  Al hacerlo, define el CIDR IPv4, la puerta de enlace predeterminada y el DNS para cada red virtual.
 
-En caso de conmutación por error, NetApp Disaster Recovery utiliza el CIDR de la red asignada para asignar a cada vNIC una nueva dirección IP.
+Durante la conmutación por error, Disaster Recovery usa el CIDR de la red asignada para asignar a cada vNIC una nueva dirección IP.
 
 Por ejemplo:
 
@@ -170,7 +170,7 @@ Por ejemplo:
 
 VM1 tiene una vNIC (10.1.1.50) que está conectada a NetworkA.  La red A se asigna a la red B en la configuración del plan de replicación.
 
-En caso de conmutación por error, NetApp Disaster Recovery reemplaza la parte de red de la dirección IP original (10.1.1) y conserva la dirección de host (.50) de la dirección IP original (10.1.1.50).  Para VM1, NetApp Disaster Recovery analiza la configuración CIDR para NetworkB y utiliza la parte de red de NetworkB 192.168.1 mientras conserva la parte del host (.50) para crear la nueva dirección IP para VM1.  La nueva IP pasa a ser 192.168.1.50.
+Al producirse la conmutación por error, Disaster Recovery sustituye la parte de red de la dirección IP original (10.1.1) y mantiene la parte de host (.50) de la dirección IP original (10.1.1.50). Para VM1, Disaster Recovery consulta la configuración CIDR de NetworkB y usa la parte de red de NetworkB, 192.168.1, mientras mantiene la parte de host (.50) para crear la nueva dirección IP de VM1. La nueva dirección IP pasa a ser 192.168.1.50.
 
 En resumen, la dirección del host permanece igual, mientras que la dirección de red se reemplaza con la que esté configurada en la asignación de subred del sitio.  Esto le permite administrar la reasignación de direcciones IP en caso de conmutación por error con mayor facilidad, especialmente si tiene cientos de redes y miles de máquinas virtuales para administrar.
 
@@ -181,7 +181,7 @@ El uso del mapeo de subredes es un proceso opcional de dos pasos:
 
 
 .Pasos
-. En el menú NetApp Disaster Recovery , seleccione *Sitios*.
+. En el menú Disaster Recovery, selecciona *Sites*.
 . De las accionesimage:icon-vertical-dots.png["Icono de acciones"] Icono de la derecha, seleccione *Agregar subred*.
 +
 image:dr-sites-subnet-menu.png["Agregar captura de pantalla del menú de subred"]
@@ -220,7 +220,7 @@ El uso del mapeo de subredes es un proceso opcional de dos pasos:
 
 
 .Pasos
-. En el menú NetApp Disaster Recovery , seleccione *Planes de replicación*.
+. Desde el menú Disaster Recovery, selecciona *Replication plans*.
 . Seleccione *Agregar* para agregar un plan de replicación.
 . Complete los campos de la forma habitual agregando los servidores vCenter, seleccionando los grupos de recursos o aplicaciones y completando las asignaciones.
 . En la página Plan de replicación > Asignación de recursos, seleccione la sección *Máquinas virtuales*.
@@ -247,7 +247,7 @@ Si tiene vCenters de versiones anteriores y desea cambiar cuándo se ejecuta la 
 Si no desea programar la detección, puede deshabilitar la opción de detección programada y actualizar la detección manualmente en cualquier momento.
 
 .Pasos
-. En el menú NetApp Disaster Recovery , seleccione *Sitios*.
+. En el menú Disaster Recovery, selecciona *Sites*.
 . Seleccione el sitio que desea editar.
 . Seleccione las accionesimage:icon-vertical-dots.png["Icono de acciones"] icono de la derecha y seleccione *Editar*.
 . En la ventana Configuración, edita los campos según sea necesario.
@@ -265,10 +265,10 @@ image:sites-edit-schedule.png["Editar captura de pantalla del programa de descub
 [[refresh-discovery-manually]]
 == Actualizar el descubrimiento manualmente
 
-Puede actualizar el descubrimiento manualmente en cualquier momento.  Esto es útil si ha agregado o eliminado máquinas virtuales y desea actualizar la información en NetApp Disaster Recovery.
+Puedes actualizar la detección manualmente en cualquier momento. Esto resulta útil si has añadido o eliminado máquinas virtuales y quieres actualizar la información en Disaster Recovery.
 
 .Pasos
-. En el menú NetApp Disaster Recovery , seleccione *Sitios*.
+. En el menú Disaster Recovery, selecciona *Sites*.
 . Seleccione el sitio que desea actualizar.
 . Seleccione las accionesimage:icon-vertical-dots.png["Icono de acciones"] icono a la derecha y seleccione *Actualizar*.
 

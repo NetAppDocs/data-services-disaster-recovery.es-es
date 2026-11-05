@@ -30,7 +30,7 @@ Necesitas el rol de _Super admin_ o _Organization admin_ para implementar un age
 
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Dos"]Configurar NetApp Disaster Recovery
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Dos"] Configura la recuperación ante desastres
 [role="quick-margin-para"]
 Estas tareas requieren el rol de _Super admin_ o _Disaster recovery admin_.
 

@@ -28,7 +28,7 @@ Antes de iniciar la migración, crea un plan de replicación y configúralo para
 . Desde el panel de navegación izquierdo de la NetApp Console , seleccione *Protección* > *Recuperación ante desastres*.
 . Desde el menú, seleccione *Planes de replicación*.
 . Seleccione el plan de replicación.
-. A la derecha, selecciona la opción *Actions* image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"], pasa el ratón por encima de *Recover* y luego selecciona *Migrate*.
+. A la derecha, selecciona la opción *Actions* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"], pasa el ratón por encima de *Recover* y luego selecciona *Migrate*.
 . En el cuadro de diálogo, elige *Hacer una instantánea ahora* para crear una nueva instantánea para la migración o *Seleccionar* para elegir una instantánea existente para la migración.
 . Escribe «Migrate» en el cuadro de texto para confirmar la operación y, a continuación, selecciona *Migrate*.
 

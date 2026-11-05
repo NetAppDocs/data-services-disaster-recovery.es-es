@@ -28,7 +28,7 @@ La NetApp Console admite el uso de varios agentes de Console en un único entorn
 [[steps]]
 == Pasos
 
-. En Recuperación ante desastres, seleccione **Sitios**.
+. En NetApp Disaster Recovery, selecciona **Sites**.
 . Debe cambiar el agente de la consola tanto para el vCenter de origen como para el de destino.  Identifique los vCenters que desea modificar.  Seleccione el menú de acciones para vCenter y luego **Editar**.
 +
 image:dr-sites-subnet-menu.png["Captura de pantalla del panel de control de Sitios"]

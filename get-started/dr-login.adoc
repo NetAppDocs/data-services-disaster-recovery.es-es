@@ -21,7 +21,7 @@ Para iniciar sesión en NetApp Disaster Recovery, utiliza tus credenciales de Ne
 
 En NetApp Disaster Recovery, ciertas tareas requieren roles de usuario específicos. Asegúrate de haber asignado los roles correctos a los usuarios.
 
-Para obtener más información, consulta: * link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["roles y permisos de usuario en NetApp Disaster Recovery"] * link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["NetApp roles de acceso a la consola para todos los servicios"^]
+Para obtener más información, consulta: * link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["roles y permisos de usuario en Disaster Recovery"] * link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["NetApp roles de acceso a la consola para todos los servicios"^]
 
 
 

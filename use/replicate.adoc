@@ -15,7 +15,7 @@ summary: Con NetApp Disaster Recovery, puedes replicar aplicaciones de VMware de
 Usando NetApp Disaster Recovery, puedes replicar aplicaciones de VMware desde tu sitio de origen a un sitio remoto de recuperación ante desastres en la nube usando la replicación de SnapMirror. Mantener los datos de recuperación actualizados en un sitio remoto asegura que las aplicaciones protegidas puedan restaurarse a partir de instantáneas recientes de SnapMirror.
 
 
-TIP: Después de crear el plan de recuperación ante desastres, identificar la recurrencia en el asistente e iniciar una replicación en un sitio de recuperación ante desastres, cada 30 minutos NetApp Disaster Recovery verifica que la replicación realmente se esté realizando de acuerdo con el plan. Puede supervisar el progreso en la página Monitor de trabajo.
+TIP: Después de crear el plan de recuperación ante desastres, identificar la periodicidad en el asistente e iniciar una replicación a un sitio de recuperación ante desastres, cada 30 minutos Disaster Recovery verifica que la replicación se esté realizando realmente según el plan. Puedes supervisar el progreso en la página Job Monitor.
 
 *Rol requerido de NetApp Console* Se requiere el rol de Super admin, Disaster recovery admin o Disaster recovery failover admin para realizar esta tarea. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["Obtenga información sobre los roles y permisos de usuario en NetApp Disaster Recovery"^]. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["Obtenga información sobre los roles de acceso a la NetApp Console para todos los servicios"^].
 
@@ -27,5 +27,5 @@ Antes de iniciar la replicación, crea un plan de replicación y configúralo pa
 . Desde el panel de navegación izquierdo de la NetApp Console , seleccione *Protección* > *Recuperación ante desastres*.
 . Desde el menú, seleccione *Planes de replicación*.
 . Seleccione el plan de replicación.
-. A la derecha, selecciona el menú *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"], y luego selecciona *Replicar*.
+. A la derecha, selecciona el menú *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"], y luego selecciona *Replicar*.
 

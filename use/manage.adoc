@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: use/manage.html 
-keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter, replication plans, resource groups 
-summary: Puede obtener una vista rápida de todos sus recursos de NetApp Disaster Recovery y administrar sitios de vCenter, grupos de recursos y planes de replicación. 
+keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter, kubernetes, trident protect, replication plans, resource groups 
+summary: Podrás echar un vistazo rápido a todos tus recursos de NetApp Disaster Recovery y gestionar sitios, grupos de recursos y planes de replicación para cargas de trabajo de VMware y Kubernetes. 
 ---
 = Gestiona sitios, grupos de recursos y planes de replicación con NetApp Disaster Recovery
 :hardbreaks:
@@ -14,29 +14,30 @@ summary: Puede obtener una vista rápida de todos sus recursos de NetApp Disaste
 [role="lead"]
 NetApp Disaster Recovery ofrece descripciones generales y perspectivas más detalladas de todos sus recursos:
 
-* Sitios
+* Sitios (vCenter y Kubernetes)
 * Grupos de recursos
 * Planes de replicación
-* Almacenes de datos
-* Máquinas virtuales
+* Almacenes de datos (VMware)
+* Máquinas virtuales (VMware)
+* Clústeres de Kubernetes y Trident Protect
 
 
 Las tareas requieren diferentes roles de la NetApp Console .  Para obtener más detalles, consulte la sección *Rol de NetApp Console requerido* en cada tarea.
 
-link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["Obtenga información sobre los roles y permisos de usuario en NetApp Disaster Recovery"]. https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["Obtenga información sobre los roles de acceso a la NetApp Console para todos los servicios"^].
+link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["Más información sobre los roles y permisos de usuario en Disaster Recovery"]. https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["Obtenga información sobre los roles de acceso a la NetApp Console para todos los servicios"^].
 
 
 
 [[manage-vcenter-sites]]
 == Administrar sitios de vCenter
 
-Puedes modificar el nombre y el tipo del sitio de vCenter (local o AWS).
+Puedes editar el nombre y el tipo del sitio de vCenter (local o AWS). Para gestionar clústeres y sitios de Kubernetes, consulta link:manage.html#manage-trident-protect["Administra Trident Protect"].
 
 *Rol requerido de NetApp Console* Se requiere el rol de administrador de organización, administrador de carpeta o proyecto, o administrador de recuperación ante desastres para realizar esta tarea. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["Obtenga información sobre los roles y permisos de usuario en NetApp Disaster Recovery"^]. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["Obtenga información sobre los roles de acceso a la NetApp Console para todos los servicios"^].
 
 .Pasos
 . Desde el menú, seleccione *Sitios*.
-. Seleccione la opción *Acciones*image:../use/icon-vertical-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] a la derecha del nombre de vCenter y seleccione *Editar*.
+. Selecciona la opción *Acciones* image:../use/icon-vertical-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] a la derecha del nombre vCenter y selecciona *Editar*.
 . Edite el nombre y la ubicación del sitio vCenter.
 
 
@@ -45,7 +46,7 @@ Puedes modificar el nombre y el tipo del sitio de vCenter (local o AWS).
 [[manage-resource-groups]]
 == Administrar grupos de recursos
 
-Puedes crear grupos de recursos por máquinas virtuales o por almacenes de datos. Puedes añadirlos cuando creas el plan de replicación o más tarde.
+Puedes crear grupos de recursos por VMs, datastores o recursos de Kubernetes. Puedes añadirlos al crear el plan de replicación o más adelante.
 
 *Rol requerido de NetApp Console* Se requiere el rol de Super admin, Disaster recovery admin o Disaster recovery application admin para realizar esta tarea. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["Obtenga información sobre los roles y permisos de usuario en NetApp Disaster Recovery"^]. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["Obtenga información sobre los roles de acceso a la NetApp Console para todos los servicios"^].
 
@@ -68,7 +69,7 @@ Para obtener detalles sobre cómo crear un grupo de recursos, consultelink:resou
 .Pasos
 . Desde el menú, seleccione *Grupos de recursos*.
 . Para agregar un grupo de recursos, seleccione *Agregar grupo*.
-. Puede modificar o eliminar el grupo de recursos seleccionando la opción *Acciones*.image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] .
+. Puedes modificar o eliminar el grupo de recursos seleccionando la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"].
 
 
 
@@ -89,7 +90,7 @@ Puedes desactivar, activar y eliminar planes de replicación. Puedes cambiar las
 +
 image:../use/dr-plan-list.png["Lista de planes de replicación"]
 
-. Para ver los detalles del plan, seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] y seleccione *Ver detalles del plan*.
+. Para ver los detalles del plan, selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] y selecciona *Ver detalles del plan*.
 . Realice cualquiera de las siguientes acciones:
 +
 ** Para editar los detalles del plan (cambiar la recurrencia), seleccione la pestaña *Detalles del plan* y seleccione el ícono *Editar* a la derecha.
@@ -98,8 +99,8 @@ image:../use/dr-plan-list.png["Lista de planes de replicación"]
 
 
 . Regrese a la lista de planes seleccionando “Planes de replicación” en las rutas de navegación de la izquierda.
-. Para realizar acciones con el plan, en la lista de planes de replicación, selecciona la opción *Actions* image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] a la derecha del plan y luego elige una acción: *Editar planificaciones*, *Probar conmutación por error*, *Conmutar por error*, *Revertir conmutación por error*, *Migrar*, *Tomar instantánea ahora*, *Limpiar instantáneas antiguas*, *Desactivar*, *Activar* o *Eliminar*.
-. Para establecer o cambiar un programa de conmutación por error de prueba o establecer la verificación de frecuencia de cumplimiento, seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] a la derecha del plan y seleccione *Editar horarios*.
+. Para realizar acciones con el plan, en la lista de planes de replicación, selecciona la opción *Actions* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] a la derecha del plan y luego elige una acción: *Editar planificaciones*, *Probar conmutación por error*, *Conmutar por error*, *Revertir conmutación por error*, *Migrar*, *Tomar instantánea ahora*, *Limpiar instantáneas antiguas*, *Desactivar*, *Activar* o *Eliminar*.
+. Para configurar o cambiar una programación de conmutación por error de prueba, o para establecer la frecuencia de comprobación de cumplimiento, selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] a la derecha del plan y selecciona *Editar programaciones*.
 +
 .. En la página Editar programaciones, ingrese la frecuencia en minutos con la que desea que se realice la verificación de cumplimiento de conmutación por error.
 .. Marque *Ejecutar conmutaciones por error de prueba según un cronograma*.
@@ -123,7 +124,7 @@ La recuperación ante desastres elimina automáticamente las instantáneas de la
 +
 image:../use/dr-plan-list.png["Lista de planes de replicación"]
 
-. En la lista de planes de replicación, seleccione la opción *Acciones*.image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] Luego, *conciliar instantáneas*.
+. En la lista de planes de replicación, selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] y a continuación *Reconciliar instantáneas*.
 . Revise la información de conciliación.
 . Seleccione *Reconciliar*.
 
@@ -139,7 +140,7 @@ Si elimina un plan de replicación, también puede eliminar las instantáneas pr
 
 .Pasos
 . Desde el menú, seleccione *Planes de replicación*.
-. Seleccione la opción *Acciones*image:../use/icon-horizontal-dots.png["Icono del menú Acciones en el servicio NetApp Disaster Recovery"] a la derecha del plan y seleccione *Eliminar*.
+. Selecciona la opción *Acciones* image:../use/icon-horizontal-dots.png["Icono del menú Actions en el servicio Disaster Recovery"] a la derecha del plan y selecciona *Eliminar*.
 . Seleccione si desea eliminar las instantáneas primarias, las instantáneas secundarias o solo los metadatos creados por el plan.
 . Introduzca "eliminar" para confirmar la eliminación.
 . Seleccione *Eliminar*.
@@ -200,7 +201,7 @@ Desde la interfaz de usuario de recuperación ante desastres, puedes actualizar 
 [[view-datastore-information]]
 == Ver información del almacén de datos
 
-Puedes ver cuántos almacenes de datos hay en los sitios de origen y de destino.
+Para las cargas de trabajo de VMware, puedes ver cuántos datastores hay en los sitios de origen y de destino.
 
 *Rol requerido de NetApp Console* Se requiere el rol de Super admin, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin o Disaster recovery viewer para realizar esta tarea. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["Obtenga información sobre los roles y permisos de usuario en NetApp Disaster Recovery"^]. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["Obtenga información sobre los roles de acceso a la NetApp Console para todos los servicios"^].
 
@@ -216,7 +217,7 @@ Puedes ver cuántos almacenes de datos hay en los sitios de origen y de destino.
 [[view-virtual-machines-information]]
 == Ver información de máquinas virtuales
 
-Puedes ver cuántas máquinas virtuales hay en los sitios de origen y destino, junto con la CPU, la memoria y la capacidad disponible.
+En el caso de las cargas de trabajo de VMware, puedes ver cuántas máquinas virtuales hay en los sitios de origen y destino, así como la CPU, la memoria y la capacidad disponible.
 
 *Rol requerido de NetApp Console* Se requiere el rol de Super admin, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin o Disaster recovery viewer para realizar esta tarea. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["Obtenga información sobre los roles y permisos de usuario en NetApp Disaster Recovery"^]. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["Obtenga información sobre los roles de acceso a la NetApp Console para todos los servicios"^].
 

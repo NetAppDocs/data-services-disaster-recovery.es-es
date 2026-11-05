@@ -9,7 +9,7 @@ summary: Antes de poder proteger su infraestructura de VM, el servicio de NetApp
 
 
 [role="lead"]
-Antes de poder proteger su infraestructura de VM, identifique qué clústeres de VMware vCenter alojan las VM que se van a proteger y dónde se encuentran esos vCenters.  El primer paso es crear un sitio para representar los centros de datos de origen y destino.  Un sitio es un dominio de falla o un dominio de recuperación.
+Antes de poder proteger tu infraestructura de máquinas virtuales con NetApp Disaster Recovery, identifica qué clústeres de VMware vCenter alojan las máquinas virtuales que se van a proteger y dónde se encuentran esos vCenters. El primer paso es crear un sitio que represente los centros de datos de origen y destino. Un sitio es un dominio de fallo o un dominio de recuperación.
 
 Necesitas crear lo siguiente:
 
@@ -26,7 +26,7 @@ Cree un sitio vCenter de producción.
 
 .Pasos
 . Desde la barra de navegación izquierda de la NetApp Console , seleccione *Protección* > *Recuperación ante desastres*.
-. Desde cualquier página de NetApp Disaster Recovery, seleccione la opción *Sitios*.
+. Desde cualquier página de Disaster Recovery, selecciona la opción *Sites*.
 +
 image:evs-create-site-op-1.png["Opción de sitios"]
 
@@ -51,7 +51,7 @@ Si tiene otros sitios de vCenter de producción, puede agregarlos siguiendo los 
 
 Cree un sitio de recuperación ante desastres para Amazon EVS utilizando Amazon FSx for NetApp ONTAP .
 
-. Desde cualquier página de NetApp Disaster Recovery, seleccione la opción *Sitios*.
+. Desde cualquier página de Disaster Recovery, selecciona la opción *Sites*.
 +
 image:evs-create-site-op-1.png["Opción de sitios"]
 

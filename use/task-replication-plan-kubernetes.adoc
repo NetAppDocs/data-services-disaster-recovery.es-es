@@ -30,7 +30,7 @@ NOTE: Para crear un plan de replicación para cargas de trabajo de VMware, consu
 
 
 
-TIP: Organiza tus clústeres y espacios de nombres de Kubernetes antes de implementar NetApp Disaster Recovery para minimizar la proliferación. Para organizar los grupos de recursos antes de crear el plan de replicación, consulta link:resource-group.html["Crear un grupo de recursos"].
+TIP: Organiza tus clústeres y espacios de nombres de Kubernetes antes de implementar Disaster Recovery para minimizar la dispersión. Para organizar los grupos de recursos antes de crear el plan de recuperación, consulta link:resource-group.html["Crear un grupo de recursos"].
 
 
 
@@ -52,7 +52,7 @@ Cuando crees el plan, sigue estas pautas:
 En primer lugar, selecciona los clústeres de origen y de destino para el plan de replicación.
 
 .Pasos
-. En el menú NetApp Disaster Recovery , seleccione *Planes de replicación*.
+. Desde el menú Disaster Recovery, selecciona *Replication plans*.
 . En el menú desplegable, selecciona *Kubernetes*.
 +
 image::site-type-toggle.png[Captura de pantalla del conmutador de tipo de sitio]

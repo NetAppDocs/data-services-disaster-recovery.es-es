@@ -4,7 +4,7 @@ permalink: reference/evs-deploy-guide-verify-rp.html
 keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter,amazon elastic vmware service 
 summary: Introducción de NetApp Disaster Recovery mediante Amazon EVS y Amazon FSx for NetApp ONTAP. 
 ---
-= Verifique que todo funcione en NetApp Disaster Recovery
+= Verifica el estado del plan de replicación en NetApp Disaster Recovery for Amazon EVS
 :allow-uri-read: 
 
 
@@ -13,7 +13,7 @@ Después de añadir un plan de replicación en NetApp Disaster Recovery, verific
 
 Figura: Página de planes de replicaciónimage:evs-replication-plan-post-create.png["Página de planes de replicación"]
 
-NetApp Disaster Recovery ejecuta una serie de pruebas para verificar que todos los componentes, incluidos el clúster de ONTAP, los clústeres de vCenter y las máquinas virtuales, sean accesibles y estén listos para la protección. Esto se llama comprobación de conformidad y se ejecuta de forma regular.
+Disaster Recovery ejecuta una serie de pruebas para verificar que todos los componentes, incluidos el clúster de ONTAP, los clústeres de vCenter y las máquinas virtuales, sean accesibles y estén listos para la protección. Esto se llama comprobación de conformidad y se ejecuta de forma periódica.
 
 La página «Planes de replicación» muestra la siguiente información:
 
