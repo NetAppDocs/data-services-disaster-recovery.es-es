@@ -109,6 +109,9 @@ El proceso de conmutación por error implica las siguientes operaciones. Las ope
 
 
 
+NOTE: En el caso de las cargas de trabajo de VMware, la dirección de control de acceso al medio (MAC) de la máquina virtual de origen se mantiene durante la conmutación por error y la conmutación de retorno.
+
+
 TIP: Para las cargas de trabajo de VMware, después de que se inicie el failover, puedes ver las máquinas virtuales recuperadas en el vCenter del sitio de recuperación ante desastres (máquinas virtuales, redes y datastores). De forma predeterminada, las máquinas virtuales se recuperan en la carpeta Workload.
 
 [role="tabbed-block"]

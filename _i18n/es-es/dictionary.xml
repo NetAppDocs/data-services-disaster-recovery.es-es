@@ -2886,4 +2886,5 @@
   <block id="3303dccb394959021ffcec8b49d1bf9a" category="list-text">Introduce un *nombre* para AppVault.</block>
   <block id="94ec453f75ccc735a44d8738e14718e4" category="list-text">Para las implementaciones de NetApp Console, selecciona el *Console agent* al que se debe conectar AppVault. Para NetApp Console local, no se requiere ningún *Console agent*.</block>
   <block id="f3d976799ce3c0991c9700c16f76085e" category="list-text">Para las implementaciones de NetApp Console, selecciona el *agente de consola* al que debe conectarse AppVault.</block>
+  <block id="5a333e095a922b58c4ae93e0731a100b" category="admonition">En el caso de las cargas de trabajo de VMware, la dirección de control de acceso al medio (MAC) de la máquina virtual de origen se mantiene durante la conmutación por error y la conmutación de retorno.</block>
 </blocks>
