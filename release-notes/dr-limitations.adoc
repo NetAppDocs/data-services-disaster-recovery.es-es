@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: release-notes/dr-limitations.html 
-keywords: disaster recovery, bluexp 
+keywords: disaster recovery, bluexp, netapp console local, discovery, issues 
 summary: Las limitaciones conocidas identifican plataformas, dispositivos o funciones que no son compatibles con esta versión del servicio o que no interactúan correctamente con él. 
 ---
 = Limitaciones conocidas en NetApp Disaster Recovery
@@ -32,7 +32,7 @@ A veces, la NetApp Console no ​​detecta Amazon FSx for NetApp ONTAP .  Esto 
 
 Si necesita eliminar el clúster ONTAP FSx de NetApp Disaster Recovery, complete los siguientes pasos:
 
-. En el agente de la NetApp Console , use las opciones de conectividad de su proveedor de nube, conéctese a la máquina virtual Linux en la que se ejecuta el agente de la consola, reinicie el servicio "occm" usando el `docker restart occm` dominio.
+. Para las implementaciones de NetApp Console, en el agente de NetApp Console, utiliza las opciones de conectividad de tu proveedor de cloud, conéctate a la VM de Linux en la que se ejecuta el agente de Console y reinicia el servicio "occm" con el comando  `docker restart occm`.
 
 
 Referirse a https://docs.netapp.com/us-en/console-setup-admin/task-managing-connectors.html#connect-to-the-linux-vm["Administrar agentes de consola existentes"^] .
@@ -54,4 +54,14 @@ Esto redescubre el almacén de datos, sus máquinas virtuales y su relación de 
 
 * Después de ejecutar una prueba de conmutación por error, debe esperar al menos 52 horas para eliminar el volumen clonado.  Debes eliminar el volumen manualmente.  Después de 52 horas, puedes probar la conmutación por error nuevamente.
 * Si alguna parte de la operación de montaje falla, la conmutación por error no tendrá éxito y los trabajos expirarán.  Google tarda hasta tres días en analizar el problema, durante los cuales se bloquean todas las operaciones relacionadas con el almacén de datos en vCenter.
+
+
+
+
+[[limitations-with-netapp-console-local]]
+== Limitaciones de NetApp Console local
+
+* Las notificaciones por correo electrónico no son compatibles con las implementaciones locales de NetApp Console.
+* Solo se admite la recuperación ante desastres de entorno local a entorno local.
+* Debes usar una licencia propia (BYOL) para NetApp Console local.
 

@@ -15,7 +15,7 @@ summary: Antes de poder crear un plan de recuperación, tienes que añadir un si
 Antes de crear un plan de recuperación ante desastres, añade los sitios que quieres proteger en NetApp Disaster Recovery. Un sitio es un conjunto de servidores vCenter o clústeres de Kubernetes, ya sea en las instalaciones o en la nube. Añade tanto el sitio de producción como el sitio de recuperación ante desastres para que Disaster Recovery pueda coordinar los recursos usados para la recuperación.
 
 
-TIP: Asegúrate de que tanto el origen como el destino usen el mismo agente de NetApp Console.
+TIP: Para NetApp Console, asegúrate de que tanto el origen como el destino usen el mismo agente de NetApp Console.
 
 *Rol requerido de NetApp Console* Se requiere el rol de Super admin o Disaster recovery admin para realizar esta tarea. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["Obtenga información sobre los roles y permisos de usuario en NetApp Disaster Recovery"^]. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["Obtenga información sobre los roles de acceso a la NetApp Console para todos los servicios"^].
 
@@ -88,7 +88,7 @@ image::site-type-toggle.png[Captura de pantalla del conmutador de tipo de sitio]
 
 . Elige el sitio al que quieres añadir un clúster de Kubernetes. Selecciona el menú de acciones del sitio y luego **Add cluster**.
 . En la página Sitios, selecciona el menú de acciones de un sitio y luego *Add vCenter*.
-. Asegúrate de que el *Site* es correcto. Elige el *Console agent* del menú desplegable.
+. Asegúrate de que *Site* sea correcto. Para NetApp Console, elige *Console agent* en el menú desplegable.
 . Agrega la *dirección IP de vCenter*, el *número de puerto*, el *nombre de usuario de vCenter* y la *contraseña de vCenter*.
 +
 ** Para Google Cloud VMware Engine, elige *Proyecto*, *Zona*, *Private cloud* y *Subred* en los menús desplegables.

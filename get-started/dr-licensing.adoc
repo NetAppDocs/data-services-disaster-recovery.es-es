@@ -12,7 +12,7 @@ summary: Con NetApp Disaster Recovery, puede utilizar diferentes planes de licen
 
 
 [role="lead"]
-NetApp Disaster Recovery ofrece varias opciones de licencia, entre las que se incluyen una prueba gratuita, una suscripción de pago por uso y traer tu propia licencia (BYOL). Confirma tu modelo de licencia antes de configurar la recuperación ante desastres para asegurarte de que el servicio se adapta a las necesidades de tu organización.
+NetApp Disaster Recovery ofrece varias opciones de licencias, como una prueba gratuita, una suscripción de pago por uso y Trae tu propia licencia (BYOL). Confirma tu modelo de licencia antes de configurar Disaster Recovery para asegurarte de que el servicio satisface las necesidades de tu organización, en particular si estás utilizando NetApp Console local, que requiere una licencia BYOL.
 
 *Rol requerido de NetApp Console* Se requiere el rol de Super admin, Disaster recovery admin o Disaster recovery application admin para realizar esta tarea. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["Obtenga información sobre los roles y permisos de usuario en NetApp Disaster Recovery"^]. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["Obtenga información sobre los roles de acceso a la NetApp Console para todos los servicios"^].
 
@@ -21,19 +21,40 @@ NetApp Disaster Recovery ofrece varias opciones de licencia, entre las que se in
 [[licensing-options]]
 == Opciones de licencia
 
-Puedes utilizar las siguientes opciones de licencia:
+Disaster Recovery ofrece una <<_30_day_free_trial>>. Cuando venza el período de prueba, deberás comprar una licencia para seguir usando Disaster Recovery en NetApp Console o NetApp Console local. Puedes usar las siguientes opciones de licencia:
 
-* Regístrese para una prueba gratuita de 30 días.
-* Compre una suscripción de pago por uso (PAYGO) en Amazon Web Services (AWS) Marketplace o en Microsoft Azure Marketplace.
-* Traiga su propia licencia (BYOL), que es un archivo de licencia de NetApp (NLF) que obtiene de su representante de ventas de NetApp . Puede utilizar el número de serie de la licencia para activar el BYOL en la NetApp Console.
+[cols="20,60,20"]
+|===
+| Tipo de licencia | Descripción | Ámbito de aplicación 
+
+
+| link:#purchase-a-byol-license-through-netapp["*Usa tu propia licencia (BYOL)*"] | Consigue un archivo de licencia de NetApp (NLF) a través de tu representante de ventas de NetApp. Puedes usar el número de serie de la licencia para activar BYOL en NetApp Console o NetApp Console local.  a| 
+* NetApp Console
+* NetApp Console local
 
 
 
-NOTE: Los cargos por Disaster Recovery se basan en la capacidad utilizada en el sitio de origen cuando hay al menos una VM o un recurso de Kubernetes que tiene un plan de replicación. La capacidad de un datastore con failover no se incluye en la capacidad permitida. En el caso de una BYOL, si los datos superan la capacidad permitida, las operaciones del servicio se limitan hasta que obtengas una licencia de capacidad adicional o actualices la licencia en la NetApp Console.
 
+| link:#purchase-a-marketplace-license["*pago por uso (PAYGO)*"] | Compra una licencia en un marketplace de un hyperscaler (por ejemplo, AWS Marketplace).  a| 
+* NetApp Console solo
+
+
+|===
 link:https://docs.netapp.com/us-en/console-licenses-subscriptions/concept-licenses-subscriptions.html["Obtenga más información sobre las suscripciones"^].
 
-Una vez finalizada la prueba gratuita o caducada la licencia, aún puedes hacer lo siguiente en el servicio:
+
+
+[[how-charges-are-calculated]]
+== Cómo se calculan las tarifas
+
+Los cargos por Disaster Recovery se basan en la capacidad utilizada en el sitio de origen cuando hay al menos una VM o un recurso de Kubernetes que tiene un plan de replicación. La capacidad de un datastore con failover no se incluye en la capacidad permitida. En el caso de una BYOL, si los datos superan la capacidad permitida, las operaciones del servicio se limitan hasta que obtengas una licencia de capacidad adicional o actualices la licencia en la NetApp Console.
+
+
+
+[[service-availability-after-license-expiration]]
+== Disponibilidad del servicio tras la caducidad de la licencia
+
+Una vez que caduque tu licencia o finalice tu periodo de prueba gratuito, tendrás acceso limitado a Disaster Recovery. Solo se admiten las siguientes operaciones:
 
 * Ver cualquier recurso, como una carga de trabajo o un plan de replicación.
 * Eliminar cualquier recurso, como una carga de trabajo o un plan de replicación.
@@ -42,44 +63,84 @@ Una vez finalizada la prueba gratuita o caducada la licencia, aún puedes hacer 
 
 
 
-[[try-it-out-using-a-30-day-free-trial]]
-== Pruébelo utilizando una prueba gratuita de 30 días
+[[30-day-free-trial]]
+== Prueba gratuita de 30 días
 
 Puedes probar Disaster Recovery con una prueba gratuita de 30 días.
 
 
 NOTE: No se aplican límites de capacidad durante la prueba.
 
-Para continuar después de la prueba, deberá comprar una licencia BYOL o una suscripción PAYGO de AWS.  Puede obtener una licencia en cualquier momento y no se le cobrará hasta que finalice el período de prueba.
+Para continuar después del periodo de prueba, tendrás que comprar una licencia BYOL o una suscripción PAYGO. Puedes adquirir una licencia en cualquier momento y no se te cobrará nada hasta que finalice el periodo de prueba.
 
 Durante la prueba, tendrás acceso a todas las funciones.
 
-.Pasos
-. Iniciar sesión en el https://console.netapp.com/["NetApp Console"^] .
-. Desde el panel de navegación izquierdo de la NetApp Console , seleccione *Protección* > *Recuperación ante desastres*.
+.Activa la prueba gratuita
+. Para NetApp Console, inicia sesión en https://console.netapp.com/["NetApp Console"^]. Para NetApp Console local, inicia sesión en tu instancia de NetApp Console local.
+. En el menú de navegación de la izquierda, selecciona *Protección* > *Recuperación ante desastres*.
 +
 Si es la primera vez que inicia sesión en este servicio, aparecerá la página de destino.
 
 +
 image:draas-landing6-free-trial.png["Captura de pantalla de la página de destino de NetApp Disaster Recovery"]
 
-. Si aún no ha agregado un agente de consola para otros servicios, agregue uno.
-+
-Para agregar un agente de consola, consulte https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["Obtenga más información sobre los agentes de consola"^] .
-
-. Después de configurar el agente, en la página de inicio de Disaster Recovery, el botón para añadir el agente cambia a un botón para iniciar una prueba gratuita. Selecciona *Start free trial*.
+. Para NetApp Console local, no se necesita ningún agente de Console; pasa al siguiente paso. Para NetApp Console, debes añadir un agente de Console. Para saber cómo hacerlo, consulta https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["Obtenga más información sobre los agentes de consola"^].
+. Selecciona *Start free trial*.
 . Comienza añadiendo sitios primarios y de recuperación de desastres.
 +
 Para obtener más detalles, consulta link:../use/sites-add.html["Agregar sitios"].
 
 
 
+El periodo de prueba caduca automáticamente al cabo de 30 días, aunque puedes optar por darlo por finalizado antes. Despliega las instrucciones para saber cómo hacerlo.
+
+.Finalizar un periodo de prueba
+[#end-the-free-trial%collapsible]
+====
+. En Disaster Recovery, selecciona *Prueba gratuita - Ver detalles*.
+. En los detalles desplegables, seleccione *Finalizar prueba gratuita*.
++
+image:draas-trial-end3.png["Finalizar la página de prueba gratuita"]
+
+. Si desea eliminar todos los datos, marque *Eliminar datos inmediatamente después de finalizar mi prueba gratuita*.
++
+Esto elimina todos los horarios, planes de replicación, grupos de recursos, vCenters, clústeres Kubernetes y sitios. Los datos de auditoría, registros de operaciones y el historial de trabajos se conservan hasta el final de la vida del producto.
+
++
+
+NOTE: Si finalizas el periodo de prueba gratuito sin adquirir una licencia o una suscripción y sin solicitar la eliminación de los datos, Disaster Recovery eliminará todos tus datos 60 días después de que finalice el periodo de prueba gratuito.
+
+. Escriba "finalizar prueba" en el cuadro de texto.
+. Seleccione *Fin*.
 
 
-[[after-the-trial-ends-subscribe-through-one-of-the-marketplaces]]
-== Una vez finalizada la prueba, suscríbete a través de uno de los Marketplaces
+====
 
-Una vez finalizada la prueba gratuita, puede comprar una licencia de NetApp o suscribirse a través de AWS Marketplace o Microsoft Azure Marketplace. Este procedimiento proporciona una descripción general de alto nivel sobre cómo suscribirse directamente en uno de los Marketplaces.
+
+[[purchase-a-license]]
+== Compra una licencia
+
+Una vez finalizado el periodo de prueba gratuito, puedes comprar una licencia de NetApp o suscribirte a través de un marketplace.
+
+Para usar la recuperación ante desastres con NetApp Console local, debes usar una licencia BYOL; para NetApp Console, puedes usar una licencia PAYGO o BYOL.
+
+
+
+[[purchase-a-byol-license-through-netapp]]
+=== Compra una licencia BYOL a través de NetApp
+
+Con una licencia BYOL, compras la licencia a través de tu representante de ventas de NetApp. Se te proporciona un NetApp License File (NLF) que añades a la NetApp Console. A
+
+Tú usas NetApp Console o NetApp Console local deployment para gestionar licencias BYOL. Puedes añadir nuevas licencias, actualizar las existentes y ver el estado de las licencias desde la Console.
+
+https://docs.netapp.com/us-en/console-licenses-subscriptions/task-manage-data-services-licenses.html["Más información sobre cómo añadir licencias"^].
+
+
+
+[[purchase-a-marketplace-license]]
+=== Adquirir una licencia de marketplace
+
+Puedes adquirir una licencia PAYGO a través del marketplace de un hyperscaler, normalmente por un período anual.
 
 .Pasos
 . En Disaster Recovery, ves un mensaje que indica que el periodo de prueba gratuito está a punto de caducar. En el mensaje, selecciona *Subscribe or purchase a license*.
@@ -99,55 +160,22 @@ Puede ver los detalles de la suscripción en la página de suscripción de la Ne
 
 
 
-[[after-the-trial-ends-purchase-a-byol-license-through-netapp]]
-== Una vez finalizada la prueba, compre una licencia BYOL a través de NetApp
+[[update-your-license]]
+== Actualiza tu licencia
 
-Una vez finalizada la prueba, puede comprar una licencia a través de su representante de ventas de NetApp .
-
-Si trae su propia licencia (BYOL), la configuración incluye comprar la licencia, obtener el archivo de licencia de NetApp (NLF) y agregar la licencia a la NetApp Console.
-
-
-
-[[add-the-license-to-the-netapp-console]]
-=== Agrega la licencia a la NetApp Console
-
-Una vez que hayas comprado tu licencia de Disaster Recovery a un representante de ventas de NetApp, podrás gestionarla en NetApp Console.
-
-https://docs.netapp.com/us-en/console-licenses-subscriptions/task-manage-data-services-licenses.html["Obtenga información sobre cómo agregar licencias con la NetApp Console"^].
-
-
-
-[[update-your-license-when-it-expires]]
-== Actualice su licencia cuando expire
-
-Si el período de vigencia de tu licencia está a punto de vencer, o si tu capacidad con licencia está llegando al límite, recibirás una notificación en la UI de Disaster Recovery. Puedes actualizar tu licencia de Disaster Recovery antes de que venza para que no se interrumpa tu capacidad de usar el servicio.
+Asegúrate de mantener tu licencia al día para conservar el acceso a Disaster Recovery y mantener activos tus planes de recuperación ante desastres. Si tu licencia está a punto de caducar o si tu capacidad con licencia está llegando al límite, recibirás una notificación en la UI de Disaster Recovery. Actualiza tu licencia de Disaster Recovery antes de que caduque para que no haya ninguna interrupción en tu servicio.
 
 
 TIP: Este mensaje también aparece en la NetApp Console y en https://docs.netapp.com/us-en/console-setup-admin/task-monitor-cm-operations.html#monitoring-operations-status-using-the-notification-center["Notificaciones"] .
 
-https://docs.netapp.com/us-en/console-licenses-subscriptions/task-manage-data-services-licenses.html["Obtenga información sobre cómo actualizar licencias con la NetApp Console"^].
+Para obtener más información, consulta link:https://docs.netapp.com/us-en/console-licenses-subscriptions/task-manage-data-services-licenses.html["actualiza las licencias en NetApp Console"^].
 
 
 
-[[end-the-free-trial]]
-== Finalizar la prueba gratuita
+[[more-information]]
+== Más información
 
-Puedes detener la prueba gratuita en cualquier momento o esperar hasta que caduque.
-
-.Pasos
-. En Disaster Recovery, selecciona *Prueba gratuita - Ver detalles*.
-. En los detalles desplegables, seleccione *Finalizar prueba gratuita*.
-+
-image:draas-trial-end3.png["Finalizar la página de prueba gratuita"]
-
-. Si desea eliminar todos los datos, marque *Eliminar datos inmediatamente después de finalizar mi prueba gratuita*.
-+
-Esto elimina todos los horarios, planes de replicación, grupos de recursos, vCenters, clústeres Kubernetes y sitios. Los datos de auditoría, registros de operaciones y el historial de trabajos se conservan hasta el final de la vida del producto.
-
-+
-
-NOTE: Si das por finalizado el periodo de prueba gratuito, no has solicitado la eliminación de los datos y no adquieres una licencia ni una suscripción, Disaster Recovery eliminará todos tus datos 60 días después de que finalice el periodo de prueba gratuito.
-
-. Escriba "finalizar prueba" en el cuadro de texto.
-. Seleccione *Fin*.
+* link:https://docs.netapp.com/us-en/console-licenses-subscriptions/concept-licenses-subscriptions.html["Más información sobre Licenses and subscriptions"^]
+* link:https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri["NetApp Intelligent Services en AWS marketplace"^]
+* link:https://marketplace.microsoft.com/en-us/product/netapp.netapp-bluexp["NetApp Intelligent Services en Azure marketplace"^]
 

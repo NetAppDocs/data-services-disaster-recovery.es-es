@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: use/monitor-jobs.html 
-keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter, monitor, bluexp 
+keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter, monitor 
 summary: Supervisa los trabajos en NetApp Disaster Recovery para consultar su historial, auditar las operaciones de los usuarios y hacer un seguimiento de las operaciones que puedan ser problemáticas o que hayan superado el tiempo de espera. 
 ---
 = Supervisar trabajos de NetApp Disaster Recovery
@@ -19,7 +19,7 @@ Supervisa las tareas de NetApp Disaster Recovery para consultar su historial, es
 [[about-job-monitoring]]
 == Acerca de la supervisión de tareas
 
-Si vuelves a ejecutar un trabajo de detección, resincronización, cumplimiento, protección, plan de replicación o retención de copias de seguridad que haya fallado, se haya cancelado o haya agotado el tiempo de espera, Disaster Recovery registra la reejecución como un trabajo nuevo y registra al usuario que la inició, para que puedas ver quién realizó cada acción. Las repeticiones de las operaciones de failback, failover y migración aparecen en el trabajo original, y no se muestra el usuario que inició la repetición.
+Si vuelves a ejecutar una tarea de descubrimiento, resincronización, cumplimiento, protección, plan de replicación o retención de copias de seguridad que haya fallado, se haya cancelado o haya agotado el tiempo de espera, Disaster Recovery registra la reejecución como una nueva tarea. En el caso de las solicitudes que no hayan sido redactadas, la tarea identifica al usuario que inició la reejecución, para que puedas ver quién realizó la acción. Las reejecuciones de las operaciones de failback, failover y migración aparecen en la lista bajo la tarea original, y no se muestra el usuario que inició la reejecución.
 
 
 

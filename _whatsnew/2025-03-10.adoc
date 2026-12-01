@@ -24,4 +24,4 @@ Para obtener más información sobre la configuración general del proxy en la N
 
 Puedes detener la prueba gratuita en cualquier momento o esperar hasta que caduque.
 
-Ver https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html#end-the-free-trial["Finalizar la prueba gratuita"] .
+Consulta https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html#30-day-free-trial["Finalizar la prueba gratuita"].

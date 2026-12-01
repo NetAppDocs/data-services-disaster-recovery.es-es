@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: release-notes/dr-whats-new.html 
 keywords: disaster recovery, bluexp, disaster recovery, vmware, vcenter, draas, disaster 
-summary: NetApp Disaster Recovery es un servicio de recuperación ante desastres basado en cloud que automatiza los flujos de trabajo de recuperación ante desastres. Con NetApp Disaster Recovery, puedes replicar tus cargas de trabajo locales de VMware y Kubernetes que se ejecutan en almacenamiento ONTAP a un sitio de recuperación ante desastres. 
+summary: NetApp Disaster Recovery es un servicio de recuperación ante desastres basado en cloud que automatiza los flujos de trabajo de recuperación ante desastres. Con NetApp Disaster Recovery, puedes replicar tus aplicaciones locales de VMware y Kubernetes que se ejecutan en almacenamiento ONTAP a un centro de recuperación ante desastres. 
 ---
 = Novedades en NetApp Disaster Recovery
 :hardbreaks:
@@ -13,6 +13,22 @@ summary: NetApp Disaster Recovery es un servicio de recuperación ante desastres
 
 [role="lead"]
 Descubre las novedades de NetApp Disaster Recovery.
+
+
+
+[[01-december-2026]]
+== 01 de diciembre de 2026
+
+
+
+[[netapp-console-local-support]]
+=== NetApp Console con soporte local
+
+NetApp Disaster Recovery ya es compatible con NetApp Console local. NetApp Console local se ejecuta en tu propia infraestructura, por lo que tu equipo controla la implementación, la conectividad y las operaciones diarias.
+
+Con NetApp Console local, puedes ejecutar la recuperación ante desastres de on-premises a on-premises sin necesidad de implementar un agente de Console.
+
+Para empezar a usar NetApp Console local, consulta link:https://docs.netapp.com/us-en/console-local/task-install-agent-on-prem-ova.html["instalar NetApp Console local"^]. Para conocer los requisitos específicos de Disaster Recovery, consulta link:https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Más información sobre la recuperación ante desastres"^].
 
 
 
@@ -881,7 +897,7 @@ Para obtener más información sobre la configuración general del proxy en la N
 
 Puedes detener la prueba gratuita en cualquier momento o esperar hasta que caduque.
 
-Ver https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html#end-the-free-trial["Finalizar la prueba gratuita"] .
+Consulta https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html#30-day-free-trial["Finalizar la prueba gratuita"].
 
 
 

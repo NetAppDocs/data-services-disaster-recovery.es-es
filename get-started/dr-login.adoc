@@ -41,8 +41,7 @@ image:draas-landing6-free-trial.png["Captura de pantalla de la página de destin
 De lo contrario, aparecerá el Dashboard de Disaster Recovery.
 
 +
-** Si aún no has añadido un agente de NetApp Console, añádelo. Para obtener más información, consulta https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["Obtenga más información sobre los agentes de consola"^].
-** Si eres usuario de Console y ya dispones de un agente, al seleccionar *Disaster recovery*, aparecerá un mensaje sobre cómo registrarte.
+** Para NetApp Console, si aún no has añadido un agente de Console, añádelo. Para obtener más información, consulta https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["Obtenga más información sobre los agentes de consola"^]. Si eres usuario de NetApp Console y ya tienes un agente, al seleccionar *Disaster recovery* aparece un mensaje sobre registrarte.
 ** Si ya está utilizando el servicio, cuando seleccione "Recuperación ante desastres", aparecerá el Panel de control.
 +
 image:dr-dashboard.png["Panel de control de Disaster Recovery"]

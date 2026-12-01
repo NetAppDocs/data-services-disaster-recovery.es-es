@@ -124,9 +124,7 @@ Para configurar un entorno de VMware Cloud en AWS, siga los pasos que se indican
 [[private-cloud]]
 == Nube privada
 
-Puedes usar Disaster Recovery para proteger las máquinas virtuales de VMware alojadas en uno o varios clústeres de vCenter mediante la replicación de los almacenes de datos de las máquinas virtuales a otro clúster de vCenter ya sea en el mismo centro de datos privado o en un centro de datos privado remoto o de colocación.
-
-Para situaciones locales a locales, instale el agente de consola en uno de los sitios físicos.
+Puedes usar Disaster Recovery para proteger las máquinas virtuales de VMware alojadas en uno o varios clústeres de vCenter mediante la replicación de los datastores de las máquinas virtuales a otro clúster de vCenter, ya sea en el mismo centro de datos privado o en un centro de datos privado remoto o de colocación. Para situaciones de on-premises a on-premises en NetApp Console, instala el agente de Console en uno de los sitios físicos.
 
 Disaster Recovery admite la replicación de sitio a sitio mediante Ethernet y TCP/IP. Asegúrate de que haya suficiente ancho de banda disponible para admitir las tasas de cambio de datos en las máquinas virtuales del sitio de producción, de modo que todos los cambios puedan replicarse en el sitio de recuperación ante desastres dentro del plazo del objetivo de punto de recuperación (RPO).
 
@@ -135,7 +133,7 @@ Disaster Recovery admite la replicación de sitio a sitio mediante Ethernet y TC
 [[get-ready-for-on-premises-to-on-premises-protection]]
 === Prepárese para la protección local a local
 
-Asegúrate de que se cumplan los siguientes requisitos antes de configurar Disaster Recovery para la protección de entorno local a entorno local:
+Asegúrate de que se cumplan los siguientes requisitos antes de configurar la recuperación ante desastres para la protección de entorno local a entorno local en NetApp Console o NetApp Console local:
 
 * Almacenamiento ONTAP
 +

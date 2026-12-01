@@ -36,14 +36,15 @@ La recuperación ante desastres admite los siguientes objetivos de protección:
 * VMware Cloud (VMC) en AWS con Amazon FSx for NetApp ONTAP
 
 
+Para NetApp Console, Disaster Recovery admite configuraciones on-premises y en cloud. Para NetApp Console local, Disaster Recovery solo admite configuraciones on-premises a on-premises.
+
 .¿Qué tipos de almacenes de datos son compatibles con NetApp Disaster Recovery?
 Para las cargas de trabajo de VMware, la recuperación ante desastres admite los siguientes tipos de almacenes de datos:
 
 * Almacenes de datos NFS alojados en volúmenes FlexVol de ONTAP que residen en clústeres ONTAP
 * Almacenes de datos del sistema de archivos de máquina virtual (VMFS) de VMware vSphere que utilizan el protocolo iSCSI o FC
+* En el caso de las cargas de trabajo de Kubernetes, la función de recuperación ante desastres protege los volúmenes persistentes aprovisionados a través de NetApp Trident en el almacenamiento ONTAP.
 
-
-En el caso de las cargas de trabajo de Kubernetes, la función de recuperación ante desastres protege los volúmenes persistentes aprovisionados a través de NetApp Trident en el almacenamiento ONTAP.
 
 
 
@@ -51,12 +52,13 @@ En el caso de las cargas de trabajo de Kubernetes, la función de recuperación 
 == Licencias y costes
 
 .¿Qué opciones de licencia hay disponibles para NetApp Disaster Recovery?
-Disaster Recovery ofrece las siguientes opciones de licencia:
+NetApp Disaster Recovery admite dos opciones de licencia:
 
-* Una prueba gratuita de 30 días (sin límites de capacidad durante el periodo de prueba)
-* Una suscripción de pago por uso (PAYGO) en Amazon Web Services (AWS) Marketplace, Azure Marketplace o Google Cloud Marketplace
-* Trae tu propia licencia (BYOL), que es un archivo de licencia NetApp (NLF) que obtienes de tu representante de ventas de NetApp y activas usando el número de serie de la licencia en la NetApp Console
+* Una suscripción de pago por uso (PAYGO) de un marketplace de hyperscaler, que solo está disponible para implementaciones de NetApp Console.
+* Trae tu propia licencia (BYOL), que es un archivo de licencia de NetApp (NLF) que obtienes de tu representante de ventas de NetApp y activas con el número de serie de la licencia en NetApp Console. Las licencias BYOL son necesarias para las implementaciones locales de NetApp Console. También están disponibles para las implementaciones de NetApp Console.
 
+
+Además, Disaster Recovery ofrece un período de prueba gratuito de 30 días. Durante el período de prueba no se aplican límites de capacidad.
 
 Los cargos por recuperación ante desastres se calculan en función de la capacidad utilizada de los almacenes de datos en el sitio de origen cuando hay al menos una máquina virtual o un recurso de Kubernetes que cuenta con un plan de replicación.
 
@@ -74,14 +76,16 @@ Puedes comprar una licencia o suscribirte en cualquier momento y no se te cobrar
 == Entornos e infraestructura compatibles
 
 .¿Qué topologías de infraestructura admite NetApp Disaster Recovery?
-La recuperación ante desastres admite las siguientes topologías:
+La recuperación ante desastres en las implementaciones de NetApp Console admite las siguientes topologías:
 
-* Recuperación ante desastres (DR) en la nube híbrida que replica un centro de datos local con VMware y ONTAP en una infraestructura de recuperación ante desastres de AWS basada en VMware Cloud on AWS o Amazon Elastic VMware Service (EVS) y Amazon FSx for NetApp ONTAP
-* Recuperación ante desastres (DR) en cloud privada que replica un VMware más ONTAP vCenter local en otro VMware más ONTAP vCenter local
-* Recuperación ante desastres en la nube que replica una infraestructura de recuperación ante desastres de AWS basada en VMware Cloud on AWS o EVS a otra infraestructura de recuperación ante desastres basada en AWS usando FSx for NetApp ONTAP
-* Recuperación ante desastres (DR) en la nube híbrida que replica un centro de datos local con VMware y ONTAP en una infraestructura de recuperación ante desastres de Google Cloud basada en Google Cloud VMware Engine y Google Cloud NetApp Volumes
-* Recuperación ante desastres de Kubernetes a Kubernetes entre clústeres usando almacenamiento ONTAP gestionado por Trident
+* Recuperación ante desastres en cloud híbrida que replica un centro de datos local con VMware y ONTAP en una infraestructura de recuperación ante desastres de AWS basada en VMware Cloud on AWS o Amazon Elastic VMware Service (EVS) y Amazon FSx for NetApp ONTAP
+* Recuperación ante desastres en cloud privada que replica un entorno local de VMware más ONTAP vCenter a otro entorno local de VMware más ONTAP vCenter
+* Recuperación ante desastres en la nube que replica una infraestructura de DR de AWS basada en VMware Cloud on AWS o EVS en otra infraestructura de DR basada en AWS mediante FSx for NetApp ONTAP
+* Recuperación ante desastres en la nube híbrida que replica un centro de datos local con VMware y ONTAP en una infraestructura de recuperación ante desastres de Google Cloud basada en Google Cloud VMware Engine y Google Cloud NetApp Volumes
+* Recuperación ante desastres de Kubernetes a Kubernetes entre clústeres mediante almacenamiento ONTAP gestionado por Trident
 
+
+Para NetApp Console local, NetApp Disaster Recovery solo admite la recuperación ante desastres de on-premises a on-premises.
 
 
 
@@ -105,6 +109,9 @@ Para consultar la lista completa, visita link:dr-prerequisites.html["Requisitos 
 Un agente de NetApp Console es un componente de software que permite que NetApp Console se comunique con tu almacenamiento ONTAP y con tus clústeres de VMware vCenter o de Kubernetes. Es necesario para que Disaster Recovery funcione correctamente. El agente reside en tu red privada (ya sea un centro de datos local o una VPC en la cloud) y se comunica con tus instancias de almacenamiento ONTAP y tus clústeres de vCenter o de Kubernetes.
 
 Para la recuperación ante desastres de entorno local a entorno local, instala el agente local de NetApp Console en el sitio de recuperación ante desastres. Para la recuperación ante desastres de un entorno local a AWS, instala el agente de NetApp Console para AWS en tu AWS VPC. Tanto los clústeres de vCenter de origen y destino como los clústeres de Kubernetes deben usar el mismo agente de NetApp Console. Disaster Recovery solo funciona con la implementación del agente en modo estándar.
+
+
+NOTE: No se requiere ningún agente de NetApp Console para los despliegues locales de NetApp Console.
 
 .¿Qué necesita un clúster de Kubernetes antes de que pueda ser protegido?
 Cada clúster de Kubernetes debe tener instalado Trident de NetApp, un backend ONTAP y una clase de almacenamiento configurados, así como los CRD de instantáneas de volumen y el controlador instalados. Las aplicaciones deben usar volúmenes persistentes aprovisionados a través de la clase de almacenamiento de Trident. Cuando añades un clúster de Kubernetes como sitio, Disaster Recovery te guía para instalar y registrar Trident Protect en ese clúster. Consulta link:task-kubernetes-requirements.html["Requisitos del clúster de Kubernetes para la recuperación ante desastres"] para ver los comandos paso a paso y las comprobaciones de verificación.
